@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Owner Admin Panel — DOWNTOWN</title>
+  <title>Owner Panel — DOWNTOWN</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
@@ -42,9 +42,15 @@
     label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 5px; }
     input, select {
       width: 100%; padding: 11px 13px; border-radius: 10px;
-      background: #0f0d0b; border: 1px solid var(--border); color: var(--text); font-size: 0.92rem;
+      background: #0f0d0b; border: 1px solid var(--border); color: var(--text); font-size: 0.95rem;
     }
     input:focus, select:focus { outline: none; border-color: var(--gold); }
+
+    .pin-box { max-width: 420px; margin: 40px auto; text-align: center; }
+    .pin-input {
+      text-align: center; font-size: 1.5rem; letter-spacing: 8px; font-weight: 700;
+      padding: 14px; margin: 14px 0 18px;
+    }
 
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -57,10 +63,10 @@
     .btn-danger { background: rgba(220,38,38,0.15); color: #fca5a5; border: 1px solid rgba(220,38,38,0.4); padding: 7px 12px; font-size: 0.8rem; }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
-    .tabs { display: flex; gap: 10px; margin-bottom: 20px; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
     .tab-btn {
-      flex: 1; padding: 12px; border-radius: 12px; background: var(--card);
-      border: 1px solid var(--border); color: var(--muted); font-weight: 600; cursor: pointer;
+      flex: 1; min-width: 110px; padding: 11px 10px; border-radius: 12px; background: var(--card);
+      border: 1px solid var(--border); color: var(--muted); font-weight: 600; cursor: pointer; font-size: 0.88rem;
     }
     .tab-btn.active { background: var(--gold); color: #111; border-color: var(--gold); }
 
@@ -70,6 +76,14 @@
     .status.info { display: block; background: rgba(234,179,8,0.12); border: 1px solid rgba(234,179,8,0.4); color: #fde047; }
     .status.ok { display: block; background: rgba(22,163,74,0.15); border: 1px solid rgba(22,163,74,0.5); color: #86efac; }
     .status.err { display: block; background: rgba(220,38,38,0.15); border: 1px solid rgba(220,38,38,0.5); color: #fca5a5; }
+
+    .live-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
+      background: rgba(22,163,74,0.15); border: 1px solid rgba(22,163,74,0.45); color: #86efac;
+      margin-bottom: 18px;
+    }
+    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; }
 
     .item-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin-top: 16px; }
     .media-card { background: #0f0d0b; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
@@ -83,8 +97,6 @@
       padding: 12px; background: #0f0d0b; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 10px;
     }
     .hidden { display: none !important; }
-    .check-row { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 0.85rem; color: var(--muted); }
-    .check-row input { width: auto; }
   </style>
 </head>
 <body>
@@ -94,72 +106,80 @@
       <img src="28017.png" alt="Logo" onerror="this.style.display='none';" />
       <div>
         <div class="brand-title">DOWNTOWN</div>
-        <div class="brand-sub">Owner Admin Panel</div>
+        <div class="brand-sub">Direct Live Owner Panel</div>
       </div>
     </div>
     <div style="display:flex; gap:8px;">
       <a href="index.html" class="btn btn-outline" style="padding:8px 12px; font-size:0.82rem;">View Site</a>
-      <button id="logoutBtn" class="btn btn-danger hidden" onclick="logout()">Logout</button>
+      <button id="logoutBtn" class="btn btn-danger hidden" onclick="logout()">Lock</button>
     </div>
   </header>
 
   <div class="container">
     <div id="statusBox" class="status"></div>
 
-    <!-- Login Card (Only Owner with GitHub Token can unlock) -->
-    <div id="loginCard" class="card">
-      <h2>🔒 Owner Login</h2>
-      <p class="subtext">केवल रेस्टोरेंट ओनर के लिए। बिना आपके सीक्रेट GitHub Token के कोई भी ग्राहक यहाँ कुछ भी एडिट या अपलोड नहीं कर सकता।</p>
+    <!-- Step 1: Simple Owner Code Login -->
+    <div id="loginCard" class="card pin-box">
+      <div style="font-size:2.2rem; margin-bottom:8px;">🔒</div>
+      <h2>Owner Code Login</h2>
+      <p class="subtext">अपना Owner Code डालें और सीधे लाइव वेबसाइट पर फ़ोटो, वीडियो व मेन्यू अपडेट करें।</p>
+      <input type="password" id="ownerPin" class="pin-input" placeholder="••••" inputmode="numeric"
+             onkeydown="if(event.key==='Enter') unlockPanel()" />
+      <button class="btn btn-gold" style="width:100%;" onclick="unlockPanel()">Unlock Panel</button>
+    </div>
 
+    <!-- Step 2: 1-Time Auto-Publish Setup (Only shown once until connected) -->
+    <div id="setupCard" class="card hidden">
+      <h2>🚀 1-Time Auto-Publish Setup</h2>
+      <p class="subtext">यह सेटअप सिर्फ़ <strong>एक बार</strong> करना है। इसके बाद आपको कभी भी GitHub खोलने या कोई फ़ाइल डाउनलोड/अपलोड करने की ज़रूरत नहीं पड़ेगी—सीधे इसी पैनल से सब कुछ लाइव अपडेट होगा।</p>
       <div class="grid-2">
         <div>
           <label>GitHub Username</label>
-          <input type="text" id="ghOwner" placeholder="e.g. ramkishormeena" />
+          <input type="text" id="setupOwner" placeholder="e.g. ramkishormeena" />
         </div>
         <div>
           <label>Repository Name</label>
-          <input type="text" id="ghRepo" placeholder="e.g. downtown-website" />
+          <input type="text" id="setupRepo" placeholder="e.g. downtown-website" />
         </div>
         <div>
           <label>Branch Name</label>
-          <input type="text" id="ghBranch" value="main" placeholder="main" />
+          <input type="text" id="setupBranch" value="main" />
         </div>
         <div>
-          <label>Secret GitHub Access Token (PAT)</label>
-          <input type="password" id="ghToken" placeholder="github_pat_... or ghp_..." />
+          <label>GitHub Access Token (PAT)</label>
+          <input type="password" id="setupToken" placeholder="github_pat_... or ghp_..." />
         </div>
       </div>
-
-      <label class="check-row">
-        <input type="checkbox" id="rememberMe" checked />
-        इस फ़ोन/ब्राउज़र पर लॉगिन याद रखें (ताकि बार-बार टोकन न डालना पड़े)
-      </label>
-
       <div style="margin-top:16px;">
-        <button id="loginBtn" class="btn btn-gold" style="width:100%;" onclick="connectGitHub()">Unlock Admin Panel</button>
+        <button id="setupBtn" class="btn btn-gold" style="width:100%;" onclick="completeOneTimeSetup()">✅ Connect & Start Live Auto-Publish</button>
       </div>
     </div>
 
-    <!-- Admin Dashboard (Hidden until verified) -->
+    <!-- Step 3: Direct Live Dashboard -->
     <div id="dashboard" class="hidden">
+      <div class="live-badge">
+        <span class="live-dot"></span>
+        Direct Live Auto-Publish Active — हर बदलाव सीधे लाइव वेबसाइट पर अपडेट होगा
+      </div>
+
       <div class="tabs">
         <button class="tab-btn active" onclick="switchTab('galleryTab', this)">📸 Photos & Videos</button>
-        <button class="tab-btn" onclick="switchTab('menuTab', this)">🍽️ Menu Manager</button>
+        <button class="tab-btn" onclick="switchTab('menuTab', this)">🍽️ Menu</button>
+        <button class="tab-btn" onclick="switchTab('settingsTab', this)">⚙️ Settings</button>
       </div>
 
       <!-- GALLERY TAB -->
       <div id="galleryTab">
         <div class="card">
-          <h2>Add New Photo or Video</h2>
-          <p class="subtext">सीधे फ़ोन गैलरी से फ़ोटो या वीडियो चुनें (20 MB तक) और पब्लिश करें। Cloudflare 1–2 मिनट में लाइव वेबसाइट अपडेट कर देगा।</p>
-
+          <h2>Add Photo / Video (Direct Live)</h2>
+          <p class="subtext">फ़ोन से फ़ोटो या वीडियो चुनें (20 MB तक) और पब्लिश दबाएँ—1–2 मिनट में सभी ग्राहकों को लाइव दिखने लगेगा।</p>
           <div class="grid-2">
             <div>
               <label>Select Photo / Video from Device</label>
               <input type="file" id="mediaFile" accept="image/*,video/*" />
             </div>
             <div>
-              <label>Or Paste Direct URL (Optional, for large videos)</label>
+              <label>Or Paste Direct URL (Optional)</label>
               <input type="url" id="mediaUrl" placeholder="https://..." />
             </div>
             <div>
@@ -175,17 +195,16 @@
             </div>
             <div style="grid-column: 1 / -1;">
               <label>Caption</label>
-              <input type="text" id="mediaCaption" placeholder="e.g. Evening live music at Downtown Rooftop" />
+              <input type="text" id="mediaCaption" placeholder="e.g. Evening vibe at Downtown" />
             </div>
           </div>
-
           <div style="margin-top:16px;">
-            <button id="uploadBtn" class="btn btn-gold" style="width:100%;" onclick="addGalleryItem()">⬆️ Upload & Publish to Live Site</button>
+            <button id="uploadBtn" class="btn btn-gold" style="width:100%;" onclick="addGalleryItem()">⬆️ Upload & Publish Live</button>
           </div>
         </div>
 
         <div class="card">
-          <h2>Current Gallery (<span id="galCount">0</span>)</h2>
+          <h2>Live Gallery (<span id="galCount">0</span>)</h2>
           <div id="adminGalleryList" class="item-list"></div>
         </div>
       </div>
@@ -193,9 +212,8 @@
       <!-- MENU TAB -->
       <div id="menuTab" class="hidden">
         <div class="card">
-          <h2>Add New Dish (100% Pure Veg)</h2>
-          <p class="subtext">नया आइटम जोड़ें और तुरंत अपनी लाइव वेबसाइट के मेन्यू में पब्लिश करें।</p>
-
+          <h2>Add New Dish (Direct Live)</h2>
+          <p class="subtext">नया Pure Veg आइटम जोड़ें या नीचे से किसी भी आइटम को तुरंत हटाएँ।</p>
           <div class="grid-2">
             <div>
               <label>Dish Name</label>
@@ -214,25 +232,67 @@
               <input type="text" id="dishDesc" placeholder="e.g. Spicy cottage cheese tossed with bell peppers" />
             </div>
           </div>
-
           <div style="margin-top:16px;">
-            <button id="addDishBtn" class="btn btn-gold" style="width:100%;" onclick="addDish()">➕ Add Dish & Publish</button>
+            <button id="addDishBtn" class="btn btn-gold" style="width:100%;" onclick="addDish()">➕ Add Dish & Publish Live</button>
           </div>
         </div>
 
         <div class="card">
-          <h2>Current Menu (<span id="menuCount">0</span>)</h2>
+          <h2>Live Menu (<span id="menuCount">0</span>)</h2>
           <div id="adminMenuList" style="margin-top:14px;"></div>
+        </div>
+      </div>
+
+      <!-- SETTINGS TAB -->
+      <div id="settingsTab" class="hidden">
+        <div class="card">
+          <h2>Instagram Link</h2>
+          <p class="subtext">अपना Instagram लिंक अपडेट करें और सीधे लाइव पब्लिश करें।</p>
+          <div>
+            <label>Instagram Profile URL</label>
+            <input type="url" id="instaInput" placeholder="https://www.instagram.com/..." />
+          </div>
+          <div style="margin-top:14px;">
+            <button id="saveInstaBtn" class="btn btn-gold" onclick="saveSettings()">💾 Save & Publish Live</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>🔑 Change Owner Code</h2>
+          <p class="subtext">डिफ़ॉल्ट कोड <strong>2026</strong> है। आप इसे बदल सकते हैं।</p>
+          <div class="grid-2">
+            <div>
+              <label>New Owner Code</label>
+              <input type="text" id="newPinInput" placeholder="e.g. 9887" />
+            </div>
+            <div style="display:flex; align-items:flex-end;">
+              <button class="btn btn-outline" style="width:100%;" onclick="changePin()">Update Code</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Reset GitHub Connection</h2>
+          <p class="subtext">अगर कभी रिपॉजिटरी या टोकन बदलना हो, तो यहाँ से रीसेट करें।</p>
+          <button class="btn btn-danger" onclick="disconnectGitHub()">Disconnect & Reset Setup</button>
         </div>
       </div>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = "downtown_gh_admin_v1";
-    let cfg = { owner: "", repo: "", branch: "main", token: "" };
-    let siteData = { menu: [], gallery: [] };
+    const DEFAULT_PIN = "2026";
+    const PIN_KEY = "downtown_owner_pin_v4";
+    const GH_KEY = "downtown_gh_cfg_v4";
+    const SESSION_KEY = "downtown_unlocked_v4";
+
+    let ghCfg = null;
     let dataSha = null;
+    let siteData = {"settings": {"instagramUrl": "https://www.instagram.com/invites/contact/?utm_source=ig_contact_invite&utm_medium=copy_link&utm_content=ac6k1x6"}, "menu": [{"id": 1, "name": "Black Coffee", "cat": "Hot Beverages", "price": 99, "desc": "Freshly brewed classic black coffee"}, {"id": 2, "name": "Hot Coffee (Cappuccino)", "cat": "Hot Beverages", "price": 139, "desc": "Rich frothy hot coffee"}, {"id": 3, "name": "Cold Coffee with Ice Cream", "cat": "Cold Coffee & Shakes", "price": 219, "desc": "Cold coffee topped with vanilla ice cream"}, {"id": 4, "name": "Strawberry Shake", "cat": "Cold Coffee & Shakes", "price": 189, "desc": "Thick creamy strawberry milkshake"}, {"id": 5, "name": "Veg Chowmein", "cat": "Starters & Wok", "price": 199, "desc": "Wok-tossed noodles with crisp veggies & soy-garlic"}, {"id": 6, "name": "Garlic Bread with Cheese", "cat": "Starters & Wok", "price": 219, "desc": "Toasted garlic herb baguette with melted mozzarella"}, {"id": 7, "name": "Paneer Tikka", "cat": "Starters & Wok", "price": 250, "desc": "Smoky char-grilled cottage cheese cubes"}, {"id": 8, "name": "Veg Manchurian (Dry/Gravy)", "cat": "Starters & Wok", "price": 200, "desc": "Crispy veg balls tossed in classic Indo-Chinese sauce"}, {"id": 9, "name": "Lemon Chilli Paneer", "cat": "Starters & Wok", "price": 289, "desc": "Zesty lemon & green chilli tossed cottage cheese"}, {"id": 10, "name": "Chilli Mushroom (Dry/Gravy)", "cat": "Starters & Wok", "price": 269, "desc": "Button mushrooms tossed with capsicum & onion"}, {"id": 11, "name": "Paneer Butter Masala", "cat": "Main Course", "price": 280, "desc": "Rich creamy tomato gravy with soft paneer"}, {"id": 12, "name": "Veg Biryani", "cat": "Main Course", "price": 220, "desc": "Hyderabadi style veg dum biryani with raita"}, {"id": 13, "name": "Executive Lunch Thali", "cat": "Combos & Thali", "price": 349, "desc": "Paneer Sabzi + Dal Tadka + Mix Veg + Rice + Roti + Sweet"}, {"id": 14, "name": "Solo Comfort Dinner Meal", "cat": "Combos & Thali", "price": 329, "desc": "Kadai Paneer + Dal Tadka + 2 Butter Naan + Salad"}, {"id": 15, "name": "Hot Walnut Chocolate Brownie", "cat": "Desserts", "price": 179, "desc": "Warm fudgy brownie drizzled with chocolate sauce"}, {"id": 16, "name": "Warm Brownie with Ice Cream", "cat": "Desserts", "price": 219, "desc": "Hot brownie topped with cold vanilla ice cream"}], "gallery": [{"id": 101, "type": "photo", "src": "26506.jpg", "tag": "Lounge Interior", "caption": "Downtown Lounge Interior & Seating"}, {"id": 102, "type": "photo", "src": "26513.jpg", "tag": "Birthday Setup", "caption": "Balloon Arch Birthday Setup"}, {"id": 103, "type": "photo", "src": "26509.jpg", "tag": "Party Decor", "caption": "Better Together Celebration Decor"}, {"id": 104, "type": "photo", "src": "26511.jpg", "tag": "Festive Vibes", "caption": "Festive Celebration at Downtown"}, {"id": 105, "type": "photo", "src": "26514.jpg", "tag": "Neon Setup", "caption": "Neon Happy Birthday Arch"}, {"id": 106, "type": "photo", "src": "25879.jpg", "tag": "Lounge Bar", "caption": "Downtown Bar Counter & Seating"}, {"id": 107, "type": "photo", "src": "26510.jpg", "tag": "Red & Black Theme", "caption": "Red & Black Party Decor"}, {"id": 108, "type": "photo", "src": "25866.jpg", "tag": "Dance Floor", "caption": "Disco Lights & Dance Floor"}, {"id": 109, "type": "photo", "src": "26508.jpg", "tag": "Neon Ambience", "caption": "Neon Sign & Bar Counter"}, {"id": 110, "type": "video", "src": "26494.mp4", "tag": "▶ Party Video 1", "caption": "Downtown Party Clip"}, {"id": 111, "type": "video", "src": "26497.mp4", "tag": "▶ Lounge Video 2", "caption": "Downtown Lounge Tour"}]};
+
+    function getSavedPin() {
+      return localStorage.getItem(PIN_KEY) || DEFAULT_PIN;
+    }
 
     function showStatus(msg, type = "info") {
       const box = document.getElementById("statusBox");
@@ -241,9 +301,85 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
+    function unlockPanel() {
+      const entered = document.getElementById("ownerPin").value.trim();
+      if (entered === getSavedPin()) {
+        sessionStorage.setItem(SESSION_KEY, "1");
+        initAfterUnlock();
+      } else {
+        showStatus("❌ गलत Owner Code! कृपया सही कोड डालें।", "err");
+      }
+    }
+
+    async function initAfterUnlock() {
+      document.getElementById("loginCard").classList.add("hidden");
+      document.getElementById("logoutBtn").classList.remove("hidden");
+
+      const savedGh = localStorage.getItem(GH_KEY);
+      if (!savedGh) {
+        document.getElementById("setupCard").classList.remove("hidden");
+        showStatus("पहली बार Auto-Publish चालू करने के लिए नीचे अपनी GitHub डिटेल डालें।", "info");
+        return;
+      }
+
+      try {
+        ghCfg = JSON.parse(savedGh);
+        showStatus("लाइव डेटा लोड हो रहा है...", "info");
+        await fetchLiveFromGitHub();
+        document.getElementById("setupCard").classList.add("hidden");
+        document.getElementById("dashboard").classList.remove("hidden");
+        renderAll();
+        showStatus("✅ Live Panel तैयार है! जो भी बदलाव करेंगे, वह अपने आप लाइव होगा।", "ok");
+      } catch (err) {
+        document.getElementById("setupCard").classList.remove("hidden");
+        showStatus("कनेक्शन में दिक्कत आई: " + err.message + " — कृपया डिटेल दोबारा चेक करें।", "err");
+      }
+    }
+
+    async function completeOneTimeSetup() {
+      const owner = document.getElementById("setupOwner").value.trim();
+      const repo = document.getElementById("setupRepo").value.trim();
+      const branch = document.getElementById("setupBranch").value.trim() || "main";
+      const token = document.getElementById("setupToken").value.trim();
+
+      if (!owner || !repo || !token) {
+        showStatus("कृपया Username, Repository Name और Token तीनों भरें।", "err");
+        return;
+      }
+
+      ghCfg = { owner, repo, branch, token };
+      const btn = document.getElementById("setupBtn");
+      btn.disabled = true;
+      showStatus("GitHub से कनेक्ट हो रहा है...", "info");
+
+      try {
+        await fetchLiveFromGitHub();
+        localStorage.setItem(GH_KEY, JSON.stringify(ghCfg));
+        document.getElementById("setupCard").classList.add("hidden");
+        document.getElementById("dashboard").classList.remove("hidden");
+        renderAll();
+        showStatus("✅ Auto-Publish चालू हो गया! अब कभी GitHub खोलने की ज़रूरत नहीं।", "ok");
+      } catch (err) {
+        ghCfg = null;
+        showStatus("कनेक्ट नहीं हो पाया: " + err.message, "err");
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function logout() {
+      sessionStorage.removeItem(SESSION_KEY);
+      location.reload();
+    }
+
+    function disconnectGitHub() {
+      if (!confirm("क्या आप GitHub Auto-Publish कनेक्शन रीसेट करना चाहते हैं?")) return;
+      localStorage.removeItem(GH_KEY);
+      location.reload();
+    }
+
     function switchTab(tabId, btn) {
-      document.getElementById("galleryTab").classList.add("hidden");
-      document.getElementById("menuTab").classList.add("hidden");
+      ["galleryTab", "menuTab", "settingsTab"].forEach(id => document.getElementById(id).classList.add("hidden"));
       document.getElementById(tabId).classList.remove("hidden");
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
@@ -255,13 +391,11 @@
       bytes.forEach(b => bin += String.fromCharCode(b));
       return btoa(bin);
     }
-
     function base64ToUtf8(b64) {
       const bin = atob(b64.replace(/\s/g, ""));
       const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
       return new TextDecoder().decode(bytes);
     }
-
     function fileToBase64(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -272,11 +406,11 @@
     }
 
     async function ghFetch(path, options = {}) {
-      const url = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/${path}`;
+      const url = `https://api.github.com/repos/${ghCfg.owner}/${ghCfg.repo}/${path}`;
       const res = await fetch(url, {
         ...options,
         headers: {
-          "Authorization": `Bearer ${cfg.token}`,
+          "Authorization": `Bearer ${ghCfg.token}`,
           "Accept": "application/vnd.github+json",
           "Content-Type": "application/json",
           ...(options.headers || {})
@@ -287,65 +421,31 @@
       return json;
     }
 
-    async function connectGitHub(auto = false) {
-      const owner = document.getElementById("ghOwner").value.trim();
-      const repo = document.getElementById("ghRepo").value.trim();
-      const branch = document.getElementById("ghBranch").value.trim() || "main";
-      const token = document.getElementById("ghToken").value.trim();
-
-      if (!owner || !repo || !token) {
-        if (!auto) showStatus("कृपया Username, Repository Name और GitHub Token तीनों भरें।", "err");
-        return;
-      }
-
-      cfg = { owner, repo, branch, token };
-      document.getElementById("loginBtn").disabled = true;
-      showStatus("GitHub से वेरिफाई किया जा रहा है...", "info");
-
-      try {
-        const repoInfo = await ghFetch("");
-        if (!repoInfo.permissions || !repoInfo.permissions.push) {
-          throw new Error("इस Token में Write/Contents की अनुमति नहीं है।");
-        }
-
-        await fetchDataJson();
-
-        if (document.getElementById("rememberMe").checked) {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg));
-        } else {
-          localStorage.removeItem(STORAGE_KEY);
-        }
-
-        document.getElementById("loginCard").classList.add("hidden");
-        document.getElementById("dashboard").classList.remove("hidden");
-        document.getElementById("logoutBtn").classList.remove("hidden");
-        showStatus("लॉगिन सफल! अब आप फ़ोटो, वीडियो और मेन्यू अपडेट कर सकते हैं।", "ok");
-      } catch (err) {
-        showStatus("लॉगिन फेल: " + err.message, "err");
-      } finally {
-        document.getElementById("loginBtn").disabled = false;
-      }
-    }
-
-    async function fetchDataJson() {
-      const file = await ghFetch(`contents/data.json?ref=${encodeURIComponent(cfg.branch)}`);
+    async function fetchLiveFromGitHub() {
+      const file = await ghFetch(`contents/data.json?ref=${encodeURIComponent(ghCfg.branch)}`);
       dataSha = file.sha;
       siteData = JSON.parse(base64ToUtf8(file.content));
-      renderAdminGallery();
-      renderAdminMenu();
+      if (!siteData.settings) siteData.settings = { instagramUrl: "" };
     }
 
-    async function saveDataJson(commitMessage) {
+    async function publishLive(commitMsg) {
       const res = await ghFetch("contents/data.json", {
         method: "PUT",
         body: JSON.stringify({
-          message: commitMessage,
+          message: commitMsg,
           content: utf8ToBase64(JSON.stringify(siteData, null, 2)),
           sha: dataSha,
-          branch: cfg.branch
+          branch: ghCfg.branch
         })
       });
       dataSha = res.content.sha;
+      showStatus("✅ लाइव पब्लिश हो गया! 1–2 मिनट में आपकी वेबसाइट अपने आप अपडेट हो जाएगी।", "ok");
+    }
+
+    function renderAll() {
+      renderAdminGallery();
+      renderAdminMenu();
+      document.getElementById("instaInput").value = (siteData.settings && siteData.settings.instagramUrl) || "";
     }
 
     function renderAdminGallery() {
@@ -359,7 +459,7 @@
           <div class="media-body">
             <div class="media-tag">${g.tag || g.type}</div>
             <div class="media-cap">${g.caption || ""}</div>
-            <button class="btn btn-danger" style="width:100%;" onclick="deleteGalleryItem(${idx})">🗑️ Remove</button>
+            <button class="btn btn-danger" style="width:100%;" onclick="deleteGalleryItem(${idx})">🗑️ Remove Live</button>
           </div>
         </div>
       `).join("");
@@ -379,12 +479,9 @@
       `).join("");
     }
 
-    // Auto-detect photo vs video when file selected
     document.getElementById("mediaFile").addEventListener("change", (e) => {
       const f = e.target.files[0];
-      if (f) {
-        document.getElementById("mediaType").value = f.type.startsWith("video/") ? "video" : "photo";
-      }
+      if (f) document.getElementById("mediaType").value = f.type.startsWith("video/") ? "video" : "photo";
     });
 
     async function addGalleryItem() {
@@ -396,68 +493,56 @@
       const caption = document.getElementById("mediaCaption").value.trim() || tag;
 
       if (!file && !externalUrl) {
-        showStatus("कृपया कोई फ़ोटो/वीडियो चुनें या URL पेस्ट करें।", "err");
+        showStatus("कृपया फ़ोटो/वीडियो चुनें या URL पेस्ट करें।", "err");
         return;
       }
-
       if (file && file.size > 20 * 1024 * 1024) {
-        showStatus("यह फ़ाइल 20 MB से बड़ी है। कृपया छोटी फ़ाइल चुनें या वीडियो को पहले कंप्रेस करें।", "err");
+        showStatus("फ़ाइल 20 MB से बड़ी है। कृपया छोटी फ़ाइल चुनें।", "err");
         return;
       }
 
       const btn = document.getElementById("uploadBtn");
       btn.disabled = true;
-
       try {
         let finalSrc = externalUrl;
         if (file) {
-          showStatus("फ़ाइल अपलोड हो रही है... कृपया इंतज़ार करें।", "info");
+          showStatus("फ़ाइल सीधे लाइव सर्वर पर अपलोड हो रही है...", "info");
           const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
           const path = `uploads/${Date.now()}_${safeName}`;
           const b64 = await fileToBase64(file);
-
           await ghFetch(`contents/${path}`, {
             method: "PUT",
             body: JSON.stringify({
-              message: `Add gallery media: ${safeName}`,
+              message: `Upload media: ${safeName}`,
               content: b64,
-              branch: cfg.branch
+              branch: ghCfg.branch
             })
           });
           finalSrc = path;
         }
 
-        showStatus("वेबसाइट डेटा अपडेट किया जा रहा है...", "info");
-        siteData.gallery.unshift({
-          id: Date.now(),
-          type,
-          src: finalSrc,
-          tag,
-          caption
-        });
-        await saveDataJson(`Update gallery: add ${tag}`);
+        siteData.gallery.unshift({ id: Date.now(), type, src: finalSrc, tag, caption });
         renderAdminGallery();
+        await publishLive(`Add gallery item: ${tag}`);
 
         fileInput.value = "";
         document.getElementById("mediaUrl").value = "";
         document.getElementById("mediaTag").value = "";
         document.getElementById("mediaCaption").value = "";
-        showStatus("✅ अपलोड सफल! 1–2 मिनट में Cloudflare पर आपकी लाइव वेबसाइट अपडेट हो जाएगी।", "ok");
       } catch (err) {
-        showStatus("अपलोड में दिक्कत आई: " + err.message, "err");
+        showStatus("एरर: " + err.message, "err");
       } finally {
         btn.disabled = false;
       }
     }
 
     async function deleteGalleryItem(idx) {
-      if (!confirm("क्या आप इस फ़ोटो/वीडियो को गैलरी से हटाना चाहते हैं?")) return;
+      if (!confirm("क्या आप इसे लाइव गैलरी से हटाना चाहते हैं?")) return;
       showStatus("हटाया जा रहा है...", "info");
       try {
         const removed = siteData.gallery.splice(idx, 1)[0];
-        await saveDataJson(`Remove gallery item: ${removed.tag || removed.src}`);
         renderAdminGallery();
-        showStatus("✅ गैलरी से हटा दिया गया! 1–2 मिनट में लाइव साइट अपडेट हो जाएगी।", "ok");
+        await publishLive(`Remove gallery item: ${removed.tag || removed.src}`);
       } catch (err) {
         showStatus("एरर: " + err.message, "err");
       }
@@ -468,24 +553,20 @@
       const cat = document.getElementById("dishCat").value.trim() || "Specials";
       const price = parseInt(document.getElementById("dishPrice").value, 10);
       const desc = document.getElementById("dishDesc").value.trim();
-
       if (!name || isNaN(price) || price <= 0) {
         showStatus("कृपया डिश का सही नाम और कीमत (₹) भरें।", "err");
         return;
       }
-
       const btn = document.getElementById("addDishBtn");
       btn.disabled = true;
-      showStatus("मेन्यू अपडेट हो रहा है...", "info");
-
+      showStatus("मेन्यू लाइव अपडेट हो रहा है...", "info");
       try {
         siteData.menu.push({ id: Date.now(), name, cat, price, desc });
-        await saveDataJson(`Add menu item: ${name}`);
         renderAdminMenu();
+        await publishLive(`Add dish: ${name}`);
         document.getElementById("dishName").value = "";
         document.getElementById("dishPrice").value = "";
         document.getElementById("dishDesc").value = "";
-        showStatus("✅ नया आइटम मेन्यू में जुड़ गया! 1–2 मिनट में लाइव वेबसाइट अपडेट हो जाएगी।", "ok");
       } catch (err) {
         showStatus("एरर: " + err.message, "err");
       } finally {
@@ -494,34 +575,46 @@
     }
 
     async function deleteDish(idx) {
-      if (!confirm("क्या आप इस डिश को मेन्यू से हटाना चाहते हैं?")) return;
+      if (!confirm("क्या आप इस डिश को लाइव मेन्यू से हटाना चाहते हैं?")) return;
       showStatus("मेन्यू से हटाया जा रहा है...", "info");
       try {
         const removed = siteData.menu.splice(idx, 1)[0];
-        await saveDataJson(`Remove menu item: ${removed.name}`);
         renderAdminMenu();
-        showStatus("✅ डिश मेन्यू से हटा दी गई! 1–2 मिनट में लाइव साइट अपडेट हो जाएगी।", "ok");
+        await publishLive(`Remove dish: ${removed.name}`);
       } catch (err) {
         showStatus("एरर: " + err.message, "err");
       }
     }
 
-    function logout() {
-      localStorage.removeItem(STORAGE_KEY);
-      location.reload();
+    async function saveSettings() {
+      const url = document.getElementById("instaInput").value.trim();
+      if (!siteData.settings) siteData.settings = {};
+      siteData.settings.instagramUrl = url;
+      const btn = document.getElementById("saveInstaBtn");
+      btn.disabled = true;
+      showStatus("Instagram लिंक लाइव अपडेट हो रहा है...", "info");
+      try {
+        await publishLive("Update Instagram link");
+      } catch (err) {
+        showStatus("एरर: " + err.message, "err");
+      } finally {
+        btn.disabled = false;
+      }
     }
 
-    // Auto-fill if previously saved on owner's device
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) {
-      try {
-        const parsed = JSON.parse(saved);
-        document.getElementById("ghOwner").value = parsed.owner || "";
-        document.getElementById("ghRepo").value = parsed.repo || "";
-        document.getElementById("ghBranch").value = parsed.branch || "main";
-        document.getElementById("ghToken").value = parsed.token || "";
-        connectGitHub(true);
-      } catch (e) {}
+    function changePin() {
+      const np = document.getElementById("newPinInput").value.trim();
+      if (np.length < 4) {
+        showStatus("कृपया कम से कम 4 अंकों का कोड डालें।", "err");
+        return;
+      }
+      localStorage.setItem(PIN_KEY, np);
+      document.getElementById("newPinInput").value = "";
+      showStatus("✅ नया Owner Code सेव हो गया है!", "ok");
+    }
+
+    if (sessionStorage.getItem(SESSION_KEY) === "1") {
+      initAfterUnlock();
     }
   </script>
 </body>
