@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Owner Admin Panel — DOWNTOWN</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0a09;
+      --card: #151310;
+      --gold: #eab308;
+      --gold-dark: #ca8a04;
+      --text: #f5f2ec;
+      --muted: #a39b8e;
+      --border: #2a251e;
+      --danger: #dc2626;
+      --ok: #16a34a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; line-height: 1.5; padding-bottom: 50px; }
+    h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+    header {
+      background: #12100d; border-bottom: 1px solid var(--border);
+      padding: 14px 20px; display: flex; justify-content: space-between; align-items: center;
+      position: sticky; top: 0; z-index: 50;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img { width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--gold); object-fit: cover; }
+    .brand-title { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: #fff; letter-spacing: 1.5px; }
+    .brand-sub { font-size: 0.7rem; color: var(--gold); text-transform: uppercase; letter-spacing: 1px; }
+
+    .container { max-width: 960px; margin: 24px auto; padding: 0 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px; margin-bottom: 20px; }
+    .card h2 { font-size: 1.4rem; margin-bottom: 6px; color: #fff; }
+    .subtext { color: var(--muted); font-size: 0.88rem; margin-bottom: 18px; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 640px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+
+    label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 5px; }
+    input, select {
+      width: 100%; padding: 11px 13px; border-radius: 10px;
+      background: #0f0d0b; border: 1px solid var(--border); color: var(--text); font-size: 0.92rem;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--gold); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 18px; border-radius: 10px; font-weight: 600; font-size: 0.9rem;
+      border: none; cursor: pointer; text-decoration: none; transition: 0.2s;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-gold:hover { background: var(--gold-dark); }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .btn-danger { background: rgba(220,38,38,0.15); color: #fca5a5; border: 1px solid rgba(220,38,38,0.4); padding: 7px 12px; font-size: 0.8rem; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .tabs { display: flex; gap: 10px; margin-bottom: 20px; }
+    .tab-btn {
+      flex: 1; padding: 12px; border-radius: 12px; background: var(--card);
+      border: 1px solid var(--border); color: var(--muted); font-weight: 600; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--gold); color: #111; border-color: var(--gold); }
+
+    .status {
+      padding: 12px 14px; border-radius: 10px; margin-bottom: 16px; font-size: 0.88rem; display: none;
+    }
+    .status.info { display: block; background: rgba(234,179,8,0.12); border: 1px solid rgba(234,179,8,0.4); color: #fde047; }
+    .status.ok { display: block; background: rgba(22,163,74,0.15); border: 1px solid rgba(22,163,74,0.5); color: #86efac; }
+    .status.err { display: block; background: rgba(220,38,38,0.15); border: 1px solid rgba(220,38,38,0.5); color: #fca5a5; }
+
+    .item-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin-top: 16px; }
+    .media-card { background: #0f0d0b; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .media-card img, .media-card video { width: 100%; height: 150px; object-fit: cover; display: block; }
+    .media-body { padding: 10px; }
+    .media-tag { font-size: 0.78rem; color: var(--gold); font-weight: 600; }
+    .media-cap { font-size: 0.82rem; color: var(--muted); margin: 4px 0 8px; }
+
+    .dish-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 12px; background: #0f0d0b; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 10px;
+    }
+    .hidden { display: none !important; }
+    .check-row { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 0.85rem; color: var(--muted); }
+    .check-row input { width: auto; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <img src="28017.png" alt="Logo" onerror="this.style.display='none';" />
+      <div>
+        <div class="brand-title">DOWNTOWN</div>
+        <div class="brand-sub">Owner Admin Panel</div>
+      </div>
+    </div>
+    <div style="display:flex; gap:8px;">
+      <a href="index.html" class="btn btn-outline" style="padding:8px 12px; font-size:0.82rem;">View Site</a>
+      <button id="logoutBtn" class="btn btn-danger hidden" onclick="logout()">Logout</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <div id="statusBox" class="status"></div>
+
+    <!-- Login Card (Only Owner with GitHub Token can unlock) -->
+    <div id="loginCard" class="card">
+      <h2>🔒 Owner Login</h2>
+      <p class="subtext">केवल रेस्टोरेंट ओनर के लिए। बिना आपके सीक्रेट GitHub Token के कोई भी ग्राहक यहाँ कुछ भी एडिट या अपलोड नहीं कर सकता।</p>
+
+      <div class="grid-2">
+        <div>
+          <label>GitHub Username</label>
+          <input type="text" id="ghOwner" placeholder="e.g. ramkishormeena" />
+        </div>
+        <div>
+          <label>Repository Name</label>
+          <input type="text" id="ghRepo" placeholder="e.g. downtown-website" />
+        </div>
+        <div>
+          <label>Branch Name</label>
+          <input type="text" id="ghBranch" value="main" placeholder="main" />
+        </div>
+        <div>
+          <label>Secret GitHub Access Token (PAT)</label>
+          <input type="password" id="ghToken" placeholder="github_pat_... or ghp_..." />
+        </div>
+      </div>
+
+      <label class="check-row">
+        <input type="checkbox" id="rememberMe" checked />
+        इस फ़ोन/ब्राउज़र पर लॉगिन याद रखें (ताकि बार-बार टोकन न डालना पड़े)
+      </label>
+
+      <div style="margin-top:16px;">
+        <button id="loginBtn" class="btn btn-gold" style="width:100%;" onclick="connectGitHub()">Unlock Admin Panel</button>
+      </div>
+    </div>
+
+    <!-- Admin Dashboard (Hidden until verified) -->
+    <div id="dashboard" class="hidden">
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('galleryTab', this)">📸 Photos & Videos</button>
+        <button class="tab-btn" onclick="switchTab('menuTab', this)">🍽️ Menu Manager</button>
+      </div>
+
+      <!-- GALLERY TAB -->
+      <div id="galleryTab">
+        <div class="card">
+          <h2>Add New Photo or Video</h2>
+          <p class="subtext">सीधे फ़ोन गैलरी से फ़ोटो या वीडियो चुनें (20 MB तक) और पब्लिश करें। Cloudflare 1–2 मिनट में लाइव वेबसाइट अपडेट कर देगा।</p>
+
+          <div class="grid-2">
+            <div>
+              <label>Select Photo / Video from Device</label>
+              <input type="file" id="mediaFile" accept="image/*,video/*" />
+            </div>
+            <div>
+              <label>Or Paste Direct URL (Optional, for large videos)</label>
+              <input type="url" id="mediaUrl" placeholder="https://..." />
+            </div>
+            <div>
+              <label>Type</label>
+              <select id="mediaType">
+                <option value="photo">Photo</option>
+                <option value="video">Video</option>
+              </select>
+            </div>
+            <div>
+              <label>Tag (Badge Text)</label>
+              <input type="text" id="mediaTag" placeholder="e.g. Rooftop View / Birthday Setup" />
+            </div>
+            <div style="grid-column: 1 / -1;">
+              <label>Caption</label>
+              <input type="text" id="mediaCaption" placeholder="e.g. Evening live music at Downtown Rooftop" />
+            </div>
+          </div>
+
+          <div style="margin-top:16px;">
+            <button id="uploadBtn" class="btn btn-gold" style="width:100%;" onclick="addGalleryItem()">⬆️ Upload & Publish to Live Site</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Current Gallery (<span id="galCount">0</span>)</h2>
+          <div id="adminGalleryList" class="item-list"></div>
+        </div>
+      </div>
+
+      <!-- MENU TAB -->
+      <div id="menuTab" class="hidden">
+        <div class="card">
+          <h2>Add New Dish (100% Pure Veg)</h2>
+          <p class="subtext">नया आइटम जोड़ें और तुरंत अपनी लाइव वेबसाइट के मेन्यू में पब्लिश करें।</p>
+
+          <div class="grid-2">
+            <div>
+              <label>Dish Name</label>
+              <input type="text" id="dishName" placeholder="e.g. Kadai Paneer" />
+            </div>
+            <div>
+              <label>Category</label>
+              <input type="text" id="dishCat" placeholder="e.g. Main Course, Starters & Wok" />
+            </div>
+            <div>
+              <label>Price (₹)</label>
+              <input type="number" id="dishPrice" placeholder="e.g. 299" />
+            </div>
+            <div>
+              <label>Short Description</label>
+              <input type="text" id="dishDesc" placeholder="e.g. Spicy cottage cheese tossed with bell peppers" />
+            </div>
+          </div>
+
+          <div style="margin-top:16px;">
+            <button id="addDishBtn" class="btn btn-gold" style="width:100%;" onclick="addDish()">➕ Add Dish & Publish</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Current Menu (<span id="menuCount">0</span>)</h2>
+          <div id="adminMenuList" style="margin-top:14px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "downtown_gh_admin_v1";
+    let cfg = { owner: "", repo: "", branch: "main", token: "" };
+    let siteData = { menu: [], gallery: [] };
+    let dataSha = null;
+
+    function showStatus(msg, type = "info") {
+      const box = document.getElementById("statusBox");
+      box.className = "status " + type;
+      box.textContent = msg;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function switchTab(tabId, btn) {
+      document.getElementById("galleryTab").classList.add("hidden");
+      document.getElementById("menuTab").classList.add("hidden");
+      document.getElementById(tabId).classList.remove("hidden");
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = "";
+      bytes.forEach(b => bin += String.fromCharCode(b));
+      return btoa(bin);
+    }
+
+    function base64ToUtf8(b64) {
+      const bin = atob(b64.replace(/\s/g, ""));
+      const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+      return new TextDecoder().decode(bytes);
+    }
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result.split(",")[1]);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function ghFetch(path, options = {}) {
+      const url = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/${path}`;
+      const res = await fetch(url, {
+        ...options,
+        headers: {
+          "Authorization": `Bearer ${cfg.token}`,
+          "Accept": "application/vnd.github+json",
+          "Content-Type": "application/json",
+          ...(options.headers || {})
+        }
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(json.message || `GitHub Error (${res.status})`);
+      return json;
+    }
+
+    async function connectGitHub(auto = false) {
+      const owner = document.getElementById("ghOwner").value.trim();
+      const repo = document.getElementById("ghRepo").value.trim();
+      const branch = document.getElementById("ghBranch").value.trim() || "main";
+      const token = document.getElementById("ghToken").value.trim();
+
+      if (!owner || !repo || !token) {
+        if (!auto) showStatus("कृपया Username, Repository Name और GitHub Token तीनों भरें।", "err");
+        return;
+      }
+
+      cfg = { owner, repo, branch, token };
+      document.getElementById("loginBtn").disabled = true;
+      showStatus("GitHub से वेरिफाई किया जा रहा है...", "info");
+
+      try {
+        const repoInfo = await ghFetch("");
+        if (!repoInfo.permissions || !repoInfo.permissions.push) {
+          throw new Error("इस Token में Write/Contents की अनुमति नहीं है।");
+        }
+
+        await fetchDataJson();
+
+        if (document.getElementById("rememberMe").checked) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg));
+        } else {
+          localStorage.removeItem(STORAGE_KEY);
+        }
+
+        document.getElementById("loginCard").classList.add("hidden");
+        document.getElementById("dashboard").classList.remove("hidden");
+        document.getElementById("logoutBtn").classList.remove("hidden");
+        showStatus("लॉगिन सफल! अब आप फ़ोटो, वीडियो और मेन्यू अपडेट कर सकते हैं।", "ok");
+      } catch (err) {
+        showStatus("लॉगिन फेल: " + err.message, "err");
+      } finally {
+        document.getElementById("loginBtn").disabled = false;
+      }
+    }
+
+    async function fetchDataJson() {
+      const file = await ghFetch(`contents/data.json?ref=${encodeURIComponent(cfg.branch)}`);
+      dataSha = file.sha;
+      siteData = JSON.parse(base64ToUtf8(file.content));
+      renderAdminGallery();
+      renderAdminMenu();
+    }
+
+    async function saveDataJson(commitMessage) {
+      const res = await ghFetch("contents/data.json", {
+        method: "PUT",
+        body: JSON.stringify({
+          message: commitMessage,
+          content: utf8ToBase64(JSON.stringify(siteData, null, 2)),
+          sha: dataSha,
+          branch: cfg.branch
+        })
+      });
+      dataSha = res.content.sha;
+    }
+
+    function renderAdminGallery() {
+      const list = document.getElementById("adminGalleryList");
+      document.getElementById("galCount").textContent = siteData.gallery.length;
+      list.innerHTML = siteData.gallery.map((g, idx) => `
+        <div class="media-card">
+          ${g.type === "video"
+            ? `<video src="${g.src}" muted playsinline preload="metadata"></video>`
+            : `<img src="${g.src}" alt="${g.tag}" />`}
+          <div class="media-body">
+            <div class="media-tag">${g.tag || g.type}</div>
+            <div class="media-cap">${g.caption || ""}</div>
+            <button class="btn btn-danger" style="width:100%;" onclick="deleteGalleryItem(${idx})">🗑️ Remove</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderAdminMenu() {
+      const list = document.getElementById("adminMenuList");
+      document.getElementById("menuCount").textContent = siteData.menu.length;
+      list.innerHTML = siteData.menu.map((m, idx) => `
+        <div class="dish-row">
+          <div>
+            <strong>${m.name}</strong> <span style="color:var(--gold); font-weight:700;">₹${m.price}</span>
+            <div style="font-size:0.78rem; color:var(--muted);">${m.cat} • ${m.desc || ""}</div>
+          </div>
+          <button class="btn btn-danger" onclick="deleteDish(${idx})">Delete</button>
+        </div>
+      `).join("");
+    }
+
+    // Auto-detect photo vs video when file selected
+    document.getElementById("mediaFile").addEventListener("change", (e) => {
+      const f = e.target.files[0];
+      if (f) {
+        document.getElementById("mediaType").value = f.type.startsWith("video/") ? "video" : "photo";
+      }
+    });
+
+    async function addGalleryItem() {
+      const fileInput = document.getElementById("mediaFile");
+      const file = fileInput.files[0];
+      const externalUrl = document.getElementById("mediaUrl").value.trim();
+      const type = document.getElementById("mediaType").value;
+      const tag = document.getElementById("mediaTag").value.trim() || (type === "video" ? "▶ New Video" : "New Photo");
+      const caption = document.getElementById("mediaCaption").value.trim() || tag;
+
+      if (!file && !externalUrl) {
+        showStatus("कृपया कोई फ़ोटो/वीडियो चुनें या URL पेस्ट करें।", "err");
+        return;
+      }
+
+      if (file && file.size > 20 * 1024 * 1024) {
+        showStatus("यह फ़ाइल 20 MB से बड़ी है। कृपया छोटी फ़ाइल चुनें या वीडियो को पहले कंप्रेस करें।", "err");
+        return;
+      }
+
+      const btn = document.getElementById("uploadBtn");
+      btn.disabled = true;
+
+      try {
+        let finalSrc = externalUrl;
+        if (file) {
+          showStatus("फ़ाइल अपलोड हो रही है... कृपया इंतज़ार करें।", "info");
+          const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+          const path = `uploads/${Date.now()}_${safeName}`;
+          const b64 = await fileToBase64(file);
+
+          await ghFetch(`contents/${path}`, {
+            method: "PUT",
+            body: JSON.stringify({
+              message: `Add gallery media: ${safeName}`,
+              content: b64,
+              branch: cfg.branch
+            })
+          });
+          finalSrc = path;
+        }
+
+        showStatus("वेबसाइट डेटा अपडेट किया जा रहा है...", "info");
+        siteData.gallery.unshift({
+          id: Date.now(),
+          type,
+          src: finalSrc,
+          tag,
+          caption
+        });
+        await saveDataJson(`Update gallery: add ${tag}`);
+        renderAdminGallery();
+
+        fileInput.value = "";
+        document.getElementById("mediaUrl").value = "";
+        document.getElementById("mediaTag").value = "";
+        document.getElementById("mediaCaption").value = "";
+        showStatus("✅ अपलोड सफल! 1–2 मिनट में Cloudflare पर आपकी लाइव वेबसाइट अपडेट हो जाएगी।", "ok");
+      } catch (err) {
+        showStatus("अपलोड में दिक्कत आई: " + err.message, "err");
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function deleteGalleryItem(idx) {
+      if (!confirm("क्या आप इस फ़ोटो/वीडियो को गैलरी से हटाना चाहते हैं?")) return;
+      showStatus("हटाया जा रहा है...", "info");
+      try {
+        const removed = siteData.gallery.splice(idx, 1)[0];
+        await saveDataJson(`Remove gallery item: ${removed.tag || removed.src}`);
+        renderAdminGallery();
+        showStatus("✅ गैलरी से हटा दिया गया! 1–2 मिनट में लाइव साइट अपडेट हो जाएगी।", "ok");
+      } catch (err) {
+        showStatus("एरर: " + err.message, "err");
+      }
+    }
+
+    async function addDish() {
+      const name = document.getElementById("dishName").value.trim();
+      const cat = document.getElementById("dishCat").value.trim() || "Specials";
+      const price = parseInt(document.getElementById("dishPrice").value, 10);
+      const desc = document.getElementById("dishDesc").value.trim();
+
+      if (!name || isNaN(price) || price <= 0) {
+        showStatus("कृपया डिश का सही नाम और कीमत (₹) भरें।", "err");
+        return;
+      }
+
+      const btn = document.getElementById("addDishBtn");
+      btn.disabled = true;
+      showStatus("मेन्यू अपडेट हो रहा है...", "info");
+
+      try {
+        siteData.menu.push({ id: Date.now(), name, cat, price, desc });
+        await saveDataJson(`Add menu item: ${name}`);
+        renderAdminMenu();
+        document.getElementById("dishName").value = "";
+        document.getElementById("dishPrice").value = "";
+        document.getElementById("dishDesc").value = "";
+        showStatus("✅ नया आइटम मेन्यू में जुड़ गया! 1–2 मिनट में लाइव वेबसाइट अपडेट हो जाएगी।", "ok");
+      } catch (err) {
+        showStatus("एरर: " + err.message, "err");
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function deleteDish(idx) {
+      if (!confirm("क्या आप इस डिश को मेन्यू से हटाना चाहते हैं?")) return;
+      showStatus("मेन्यू से हटाया जा रहा है...", "info");
+      try {
+        const removed = siteData.menu.splice(idx, 1)[0];
+        await saveDataJson(`Remove menu item: ${removed.name}`);
+        renderAdminMenu();
+        showStatus("✅ डिश मेन्यू से हटा दी गई! 1–2 मिनट में लाइव साइट अपडेट हो जाएगी।", "ok");
+      } catch (err) {
+        showStatus("एरर: " + err.message, "err");
+      }
+    }
+
+    function logout() {
+      localStorage.removeItem(STORAGE_KEY);
+      location.reload();
+    }
+
+    // Auto-fill if previously saved on owner's device
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      try {
+        const parsed = JSON.parse(saved);
+        document.getElementById("ghOwner").value = parsed.owner || "";
+        document.getElementById("ghRepo").value = parsed.repo || "";
+        document.getElementById("ghBranch").value = parsed.branch || "main";
+        document.getElementById("ghToken").value = parsed.token || "";
+        connectGitHub(true);
+      } catch (e) {}
+    }
+  </script>
+</body>
+</html>

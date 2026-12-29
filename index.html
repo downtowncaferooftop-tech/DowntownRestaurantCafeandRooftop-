@@ -1,39 +1,758 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Downtown Restaurant Cafe & Rooftop | Jaipur</title>
-<meta name="description" content="Explore the menu and order from Downtown Restaurant Cafe & Rooftop, Jagatpura, Jaipur.">
-<style>
-:root{--gold:#d8b45c;--bg:#10100f;--panel:#1c1b19;--muted:#c5c0b5}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif;line-height:1.5}
-header{position:sticky;top:0;z-index:5;background:#090909ed;border-bottom:1px solid #80652d;padding:12px 5%;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.brand{display:flex;align-items:center;gap:12px}.brand img{width:58px;height:58px;object-fit:contain;border-radius:50%}.brand b{color:var(--gold);letter-spacing:2px;font-size:21px}.brand small{display:block;color:#ddd;font-size:10px;letter-spacing:1px}
-nav{display:flex;gap:18px;flex-wrap:wrap}a{color:var(--gold);text-decoration:none}.hero{min-height:430px;padding:80px 7%;display:flex;align-items:center;background:linear-gradient(90deg,#080808ed,#08080888),url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600') center/cover}
-.hero h1{font-size:clamp(35px,6vw,64px);color:var(--gold);margin:0}.hero p{font-size:18px;color:#eee}.btn,button{background:var(--gold);color:#17130a;border:0;border-radius:6px;padding:11px 17px;font-weight:bold;cursor:pointer}
-section{padding:48px 6%;max-width:1200px;margin:auto}h2{text-align:center;color:var(--gold);font-size:30px}.tools{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}input,select,textarea{background:#242321;color:white;border:1px solid #61563e;border-radius:6px;padding:12px}#search{flex:1;min-width:180px}.cats{display:flex;gap:8px;overflow:auto;padding:10px 0}.cats button{white-space:nowrap;background:#292722;color:var(--gold);border:1px solid #7c6536}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.item{background:var(--panel);border:1px solid #403a2c;border-radius:10px;padding:16px}.item h3{margin:0 0 6px;color:#f1d58f}.item p{color:var(--muted);font-size:13px;min-height:38px}.price{font-size:19px;font-weight:bold;margin:12px 0;color:white}.cartbox{background:var(--panel);border:1px solid #80652d;border-radius:12px;padding:20px;max-width:650px;margin:auto}.cartline{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #403a2c}label{display:block;color:var(--gold);margin-top:12px}input,textarea,select{width:100%;margin-top:6px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}footer{background:#080808;text-align:center;padding:30px;color:#bbb}.note{color:#c5c0b5;text-align:center;font-size:13px}@media(max-width:650px){header{align-items:flex-start;flex-direction:column}nav{gap:12px}.two{grid-template-columns:1fr}.hero{min-height:350px}}
-</style></head><body>
-<header><div class="brand"><img src="downtown-logo.png" alt="Downtown logo"><div><b>DOWNTOWN</b><small>RESTAURANT CAFE & ROOFTOP</small></div></div><nav><a href="#menu">Menu</a><a href="#order">Order</a><a href="#booking">Reservation</a><a href="#contact">Contact</a></nav></header>
-<div class="hero"><div><h1>Good Food.<br>Great Moments.</h1><p>Discover the Downtown dining & rooftop experience in Jaipur.</p><a class="btn" href="#menu">Explore Menu</a> <a class="btn" href="#booking">Book a Table</a></div></div>
-<section id="menu"><h2>Our Menu</h2><p class="note">Final menu and dine-in prices from your “BEST Menu (Print & Canva)” sheet.</p><div class="tools"><input id="search" placeholder="Search dishes..." oninput="render()"></div><div class="cats" id="cats"></div><div class="grid" id="items"></div></section>
-<section id="order"><h2>Your Order</h2><div class="cartbox"><div id="cart">Your cart is empty.</div><h3 id="total">Total: ₹0</h3>
-<label>Your Name</label><input id="customer" placeholder="Name"><label>Mobile Number</label><input id="mobile" placeholder="Mobile number">
-<label>Order Type</label><select id="kind"><option>Dine In</option><option>Takeaway</option><option>Home Delivery</option></select>
-<label>Payment Preference</label><select id="pay"><option>Cash</option><option>UPI (pay directly to restaurant)</option></select>
-<label>Address / Notes</label><textarea id="address" rows="2" placeholder="Delivery address or special instructions"></textarea>
-<button onclick="sendOrder()">Send order on WhatsApp</button></div></section>
-<section id="booking"><h2>Table Reservation</h2><div class="cartbox"><div class="two"><div><label>Name</label><input id="bn"></div><div><label>Mobile</label><input id="bp"></div><div><label>Date</label><input type="date" id="bd"></div><div><label>Time</label><input type="time" id="bt"></div></div><label>Number of guests</label><input id="bg" type="number" min="1"><button onclick="booking()">Request Booking on WhatsApp</button></div></section>
-<section id="contact"><h2>Visit Downtown</h2><div class="cartbox"><p><b>Downtown Restaurant Cafe & Rooftop</b><br>Sony Highest, Plot No. 8, Santosh Vihar Colony, NRI Circle, Jagatpura, Jaipur, Rajasthan 302033</p><p>Call / WhatsApp: <a href="tel:9887528266">9887528266</a> · <a href="tel:9462716814">9462716814</a></p><p>Email: <a href="mailto:Downtowncaferooftop@gmail.com">Downtowncaferooftop@gmail.com</a></p><p><a href="https://www.google.com/maps/search/?api=1&query=Sony+Highest+Plot+No+8+Santosh+Vihar+Colony+NRI+Circle+Jagatpura+Jaipur+Rajasthan+302033" target="_blank">Open location in Google Maps</a></p><p><a href="https://www.instagram.com/invites/contact/?utm_source=ig_contact_invite&utm_medium=copy_link&utm_content=ac6k1x6" target="_blank">Follow / connect on Instagram</a></p></div></section>
-<footer><b style="color:#d8b45c">DOWNTOWN</b><br>RESTAURANT CAFE & ROOFTOP<br>Jaipur, Rajasthan</footer>
-<script>
-const WA="919887528266";
-const products=[{"category": "HOT BEVERAGES", "name": "Black Coffee", "description": "Freshly brewed classic black coffee", "price": 99}, {"category": "HOT BEVERAGES", "name": "Hot Coffee (Cappuccino / Classic)", "description": "Rich frothy hot coffee", "price": 139}, {"category": "HOT BEVERAGES", "name": "Cardamom Tea (Elaichi Chai)", "description": "Aromatic fresh elaichi tea", "price": 79}, {"category": "HOT BEVERAGES", "name": "Ginger & Cardamom Tea", "description": "Freshly brewed adrak elaichi chai", "price": 69}, {"category": "HOT BEVERAGES", "name": "Masala Chai", "description": "Spiced Indian masala tea", "price": 79}, {"category": "HOT BEVERAGES", "name": "Kulhad Masala Chai", "description": "Traditional clay-cup spiced Jaipur masala chai", "price": 69}, {"category": "COLD COFFEE & THICK SHAKES", "name": "Classic Cold Coffee", "description": "Chilled creamy blended cold coffee", "price": 179}, {"category": "COLD COFFEE & THICK SHAKES", "name": "Cold Coffee with Ice Cream", "description": "Cold coffee topped with vanilla ice cream", "price": 219}, {"category": "COLD COFFEE & THICK SHAKES", "name": "Strawberry Shake", "description": "Thick creamy strawberry milkshake", "price": 189}, {"category": "COLD COFFEE & THICK SHAKES", "name": "Vanilla Shake", "description": "Classic creamy vanilla milkshake", "price": 179}, {"category": "COLD COFFEE & THICK SHAKES", "name": "Oreo Shake", "description": "Crunchy Oreo cookies blended thick shake", "price": 229}, {"category": "COLD COFFEE & THICK SHAKES", "name": "Mango Shake", "description": "Rich Alphonso/fresh mango shake", "price": 219}, {"category": "COLD COFFEE & THICK SHAKES", "name": "Butterscotch Shake", "description": "Creamy crunchy butterscotch shake", "price": 219}, {"category": "COLD COFFEE & THICK SHAKES", "name": "KitKat Shake", "description": "Thick chocolate shake blended with KitKat", "price": 229}, {"category": "COLD COFFEE & THICK SHAKES", "name": "Chocolate Shake", "description": "Rich Belgian/dark chocolate shake", "price": 219}, {"category": "COLD COFFEE & THICK SHAKES", "name": "Brownie Shake", "description": "Thick chocolate shake loaded with brownie", "price": 259}, {"category": "COLD COFFEE & THICK SHAKES", "name": "Iced Tea (Lemon / Peach)", "description": "Chilled brewed iced tea with fresh lemon or peach flavor", "price": 139}, {"category": "COLD COFFEE & THICK SHAKES", "name": "Hazelnut / Irish Cold Coffee", "description": "Premium flavored creamy cold coffee", "price": 209}, {"category": "REFRESHERS & OTHER BEVERAGES", "name": "Masala Coke", "description": "Chilled Coke with lemon, chat masala & ice", "price": 119}, {"category": "REFRESHERS & OTHER BEVERAGES", "name": "Aerated Drinks (Glass Serve / Can)", "description": "Chilled soft drink served with ice & lemon", "price": 79}, {"category": "REFRESHERS & OTHER BEVERAGES", "name": "Packaged Drinking Water (1L)", "description": "Chilled mineral water bottle", "price": 40}, {"category": "REFRESHERS & OTHER BEVERAGES", "name": "Fresh Lime Soda / Water (Sweet / Salted / Mix)", "description": "Refreshing nimbu pani / soda", "price": 119}, {"category": "REFRESHERS & OTHER BEVERAGES", "name": "Buttermilk / Sweet Lassi", "description": "Spiced chaas or creamy Punjabi lassi", "price": 129}, {"category": "REFRESHERS & OTHER BEVERAGES", "name": "Energy Drink (Predator / Hell)", "description": "Chilled energy drink served with ice", "price": 159}, {"category": "REFRESHERS & OTHER BEVERAGES", "name": "Energy Drink (Red Bull / Monster)", "description": "Chilled Red Bull / Monster served with ice", "price": 249}, {"category": "SIGNATURE MOCKTAILS", "name": "Cranberry Cooler", "description": "Tangy cranberry juice with lime & fresh mint", "price": 169}, {"category": "SIGNATURE MOCKTAILS", "name": "Cranberry Punch", "description": "Cranberry & orange juice topped with ginger ale/soda", "price": 179}, {"category": "SIGNATURE MOCKTAILS", "name": "Kiwi Mint Lemonade", "description": "House lemonade with kiwi pulp & fresh mint", "price": 189}, {"category": "SIGNATURE MOCKTAILS", "name": "Virgin Mint Mojito", "description": "Muddled fresh mint, lime, sugar & soda over ice", "price": 159}, {"category": "SIGNATURE MOCKTAILS", "name": "Virgin Mary", "description": "Spiced tomato juice, lemon, Worcestershire & pepper", "price": 169}, {"category": "SIGNATURE MOCKTAILS", "name": "Watermelon Mojito", "description": "Fresh watermelon, mint, lime & sparkling soda", "price": 179}, {"category": "SIGNATURE MOCKTAILS", "name": "Orange Mojito", "description": "Muddled orange segments, mint, lime & soda", "price": 179}, {"category": "SIGNATURE MOCKTAILS", "name": "Peach Mojito", "description": "Fragrant peach nectar, mint, lime & soda", "price": 179}, {"category": "SIGNATURE MOCKTAILS", "name": "Blue Lagoon", "description": "Zesty lemon-lime soda with blue curaçao syrup", "price": 189}, {"category": "SIGNATURE MOCKTAILS", "name": "Blueberry Mojito", "description": "Sweet blueberry crush with cooling mint & lime", "price": 189}, {"category": "SIGNATURE MOCKTAILS", "name": "Bartender Special Mocktail", "description": "Chef's seasonal fruit & herbal sparkling blend", "price": 219}, {"category": "SOUPS", "name": "Sweet Corn Veg Soup", "description": "Soft sweet corn and diced vegetable soup", "price": 159}, {"category": "SOUPS", "name": "Cream of Tomato Soup", "description": "Classic tomato soup served with crunchy croutons", "price": 159}, {"category": "SOUPS", "name": "Tomato Basil Roasted Garlic Soup", "description": "Classic tomato soup with roasted garlic & fresh basil", "price": 169}, {"category": "SOUPS", "name": "Cream of Mushroom Soup", "description": "Creamy soup with fresh button mushrooms", "price": 179}, {"category": "SOUPS", "name": "Hot & Sour / Manchow Soup", "description": "Traditional Indo-Chinese spicy soup with crispy noodles", "price": 169}, {"category": "SOUPS", "name": "Veg Clear Soup", "description": "Aromatic clear broth with diced veggies, ginger & pepper", "price": 149}, {"category": "TANDOOR & CHARCOAL GRILL", "name": "Classic Paneer Tikka", "description": "Chargrilled paneer marinated in yoghurt, saffron & spices", "price": 319}, {"category": "TANDOOR & CHARCOAL GRILL", "name": "Malai Paneer Tikka", "description": "Creamy hung curd, cashew paste & mild spice paneer tikka", "price": 339}, {"category": "TANDOOR & CHARCOAL GRILL", "name": "Tandoori Masala Chaap", "description": "Spiced soya chaap roasted in tandoor with onion-tomato masala", "price": 259}, {"category": "TANDOOR & CHARCOAL GRILL", "name": "Malai Soya Chaap", "description": "Velvety cream, butter & cheese marinated tandoori chaap", "price": 279}, {"category": "TANDOOR & CHARCOAL GRILL", "name": "Malai Masala Chaap", "description": "Creamy malai marinade with spicy masala punch", "price": 289}, {"category": "TANDOOR & CHARCOAL GRILL", "name": "Afghani Chaap", "description": "Rich cashew-cream marinated chaap with coal smoke", "price": 299}, {"category": "MOMOS", "name": "Veg Fried Momos (6 pcs)", "description": "Crispy golden fried vegetable momos with spicy dip", "price": 169}, {"category": "MOMOS", "name": "Veg Kurkure Momos (6 pcs)", "description": "Crunchy coated deep-fried momos with mayo & chutney", "price": 189}, {"category": "MOMOS", "name": "Veg Chilli Schezwan Momos (6 pcs)", "description": "Momos tossed in spicy schezwan chilli sauce", "price": 209}, {"category": "MOMOS", "name": "Afghani Malai Momos (6 pcs)", "description": "Creamy cashew-malai tandoori momos", "price": 229}, {"category": "MOMOS", "name": "Tandoori Momos (6 pcs)", "description": "Chargrilled smoky tandoori veg momos tossed in butter & chaat masala", "price": 219}, {"category": "STARTERS & CRISPY BITES", "name": "Veg Spring Rolls", "description": "Crispy rolls stuffed with seasoned veggies & noodles", "price": 189}, {"category": "STARTERS & CRISPY BITES", "name": "Chilli Potato", "description": "Crispy potato fingers tossed in tangy chilli sauce", "price": 189}, {"category": "STARTERS & CRISPY BITES", "name": "Honey Chilli Potato", "description": "Crispy potatoes glazed in sweet-spicy honey chilli sauce", "price": 219}, {"category": "STARTERS & CRISPY BITES", "name": "Crispy Chilli Baby Corn", "description": "Golden baby corn tossed with peppers & chilli garlic", "price": 239}, {"category": "STARTERS & CRISPY BITES", "name": "Cheese Corn Balls", "description": "Crispy golden balls stuffed with melted cheese & corn", "price": 239}, {"category": "STARTERS & CRISPY BITES", "name": "Crispy Corn Salt & Pepper", "description": "Fried American corn tossed with onion, pepper & herbs", "price": 229}, {"category": "STARTERS & CRISPY BITES", "name": "Crispy Veg Salt & Pepper", "description": "Crunchy assorted vegetables tossed in Indo-Chinese spices", "price": 239}, {"category": "STARTERS & CRISPY BITES", "name": "Hara Bhara Kabab (6 pcs)", "description": "Crispy spinach, green peas & paneer patties served with mint chutney", "price": 239}, {"category": "STARTERS & CRISPY BITES", "name": "Dahi Ke Sholey (6 pcs)", "description": "Crispy bread rolls stuffed with spiced hung curd, veggies & herbs", "price": 259}, {"category": "STARTERS & CRISPY BITES", "name": "Cheese Cigar Rolls (6 pcs)", "description": "Crispy cigar rolls stuffed with melted cheese, paneer & herbs", "price": 269}, {"category": "SIZZLERS", "name": "Chinese Veg Sizzler", "description": "Noodles/rice, veg manchurian, sautéed veggies & fries on hot sizzler plate", "price": 369}, {"category": "SIZZLERS", "name": "Paneer Shashlik Sizzler", "description": "Grilled paneer tikka skewers, herb rice, BBQ sauce & grilled veggies", "price": 429}, {"category": "SIZZLERS", "name": "Italian / Mexican Veg Sizzler", "description": "Cheesy pasta/herbed rice, veg cutlet, sautéed exotic veggies & salsa", "price": 399}, {"category": "GROUP PLATTERS", "name": "Assorted Tandoori Veg Platter", "description": "Paneer tikka, malai chaap, hara bhara kabab, tandoori mushroom & chutney", "price": 579}, {"category": "GROUP PLATTERS", "name": "Indo-Chinese Veg Platter", "description": "Chilli paneer, veg manchurian, spring roll, honey chilli potato & noodles", "price": 479}, {"category": "INDO-CHINESE WOK", "name": "Chinese Bhel", "description": "Crispy fried noodles with veggies & sweet-sour sauce", "price": 189}, {"category": "INDO-CHINESE WOK", "name": "Lemon Chilli Paneer", "description": "Zesty lemon & green chilli tossed cottage cheese", "price": 289}, {"category": "INDO-CHINESE WOK", "name": "Chilli Mushroom (Dry / Gravy)", "description": "Button mushrooms tossed with capsicum, onion & chilli sauce", "price": 269}, {"category": "INDO-CHINESE WOK", "name": "Chilli Paneer (Dry / Gravy)", "description": "Classic Indo-Chinese paneer with peppers & soy-chilli", "price": 299}, {"category": "INDO-CHINESE WOK", "name": "Veg Manchurian (Dry / Gravy)", "description": "Crispy veg balls in classic garlic-soy manchurian sauce", "price": 249}, {"category": "INDO-CHINESE WOK", "name": "Honey Chilli Paneer (Dry / Gravy)", "description": "Crispy paneer tossed in sweet-spicy honey chilli glaze", "price": 299}, {"category": "INDO-CHINESE WOK", "name": "Paneer Hot Garlic (Dry / Gravy)", "description": "Paneer simmered in fiery roasted garlic sauce", "price": 309}, {"category": "FRENCH FRIES", "name": "Classic Salted Fries", "description": "Golden crispy salted French fries", "price": 129}, {"category": "FRENCH FRIES", "name": "Masala French Fries", "description": "Crispy fries tossed in tangy Indian masala", "price": 149}, {"category": "FRENCH FRIES", "name": "Peri-Peri Fries", "description": "Crispy fries dusted with fiery peri-peri seasoning", "price": 169}, {"category": "FRENCH FRIES", "name": "Cheesy Loaded Fries", "description": "Crispy fries topped with warm melted cheese sauce", "price": 199}, {"category": "SANDWICHES", "name": "Three-Layer Club Sandwich", "description": "Triple-decker grilled sandwich with veggies, cheese & mayo", "price": 229}, {"category": "SANDWICHES", "name": "Bombay Masala Grilled Sandwich", "description": "Spiced potato, veggies, mint chutney & cheese grilled sandwich", "price": 179}, {"category": "SANDWICHES", "name": "Cheese Chilli Grilled Sandwich", "description": "Melted cheese with green chillies & herbs in toasted bread", "price": 189}, {"category": "SANDWICHES", "name": "Veg Grilled Sandwich", "description": "Butter-toasted bread with veggies, chutney & masala", "price": 159}, {"category": "SANDWICHES", "name": "Coleslaw Sandwich", "description": "Creamy shredded veggie & mayo cold sandwich", "price": 139}, {"category": "BURGERS", "name": "Veg Cheese Tikki Burger", "description": "Crispy veg patty, cheese slice, lettuce, onion & mayo", "price": 159}, {"category": "BURGERS", "name": "Crispy Paneer Burger", "description": "Spiced paneer patty with cheese slice & chipotle mayo", "price": 199}, {"category": "BURGERS", "name": "King Size Double Patty Burger", "description": "Loaded jumbo burger with veg patty, coleslaw & cheese", "price": 249}, {"category": "GARLIC BREAD", "name": "Cheese Garlic Bread (4 pcs)", "description": "Toasted bread loaded with garlic butter & melted mozzarella", "price": 179}, {"category": "GARLIC BREAD", "name": "Chilli Cheese Garlic Bread (4 pcs)", "description": "Garlic bread topped with cheese, green chillies & capsicum", "price": 199}, {"category": "NOODLES", "name": "Veg Hakka Noodles", "description": "Stir-fried soft noodles with shredded veggies Hakka style", "price": 209}, {"category": "NOODLES", "name": "Classic Veg Chowmein / Noodles", "description": "Stir-fried noodles with veggies & soy sauce", "price": 189}, {"category": "NOODLES", "name": "Veg Schezwan Noodles", "description": "Spicy schezwan tossed noodles with crunchy veggies", "price": 229}, {"category": "NOODLES", "name": "Chilli Garlic Noodles", "description": "Wok-tossed noodles with burnt garlic & spicy chillies", "price": 239}, {"category": "NOODLES", "name": "Downtown Special Noodles", "description": "Signature loaded noodles with paneer, exotic veggies & sauces", "price": 269}, {"category": "PASTA (PENNE / SPAGHETTI)", "name": "White Sauce Pasta (Alfredo)", "description": "Penne/Spaghetti in creamy cheesy mushroom & veggie sauce", "price": 279}, {"category": "PASTA (PENNE / SPAGHETTI)", "name": "Spaghetti Aglio e Olio", "description": "Classic olive oil, roasted garlic & chilli flakes pasta", "price": 269}, {"category": "PASTA (PENNE / SPAGHETTI)", "name": "Red Sauce Pasta (Arrabbiata)", "description": "Tangy spiced tomato-basil garlic pasta", "price": 279}, {"category": "PASTA (PENNE / SPAGHETTI)", "name": "Pink Sauce Pasta (Mix Sauce)", "description": "Creamy tomato-alfredo blend with exotic veggies & olives", "price": 299}, {"category": "FRIED RICE", "name": "Butter Garlic Fried Rice", "description": "Basmati rice tossed with butter, garlic & spring onion", "price": 209}, {"category": "FRIED RICE", "name": "Veg Fried Rice", "description": "Fluffy basmati rice stir-fried with diced veggies", "price": 189}, {"category": "FRIED RICE", "name": "Hot Garlic / Schezwan Fried Rice", "description": "Spicy burnt garlic & chilli tossed basmati rice", "price": 219}, {"category": "FRIED RICE", "name": "Manchurian Fried Rice", "description": "Fried rice tossed with manchurian balls & soy-chilli", "price": 249}, {"category": "FRIED RICE", "name": "Paneer Fried Rice", "description": "Stir-fried basmati rice with golden paneer cubes & veggies", "price": 259}, {"category": "ARTISAN PIZZAS", "name": "Downtown Special Pizza (9\"/10\")", "description": "Chef's loaded signature pizza with paneer, olives & exotic veggies", "price": 369}, {"category": "ARTISAN PIZZAS", "name": "Farmhouse Pizza", "description": "Onion, capsicum, tomato, mushroom & mozzarella", "price": 319}, {"category": "ARTISAN PIZZAS", "name": "Peppy Paneer Pizza", "description": "Spiced paneer cubes, crisp capsicum & red paprika", "price": 309}, {"category": "ARTISAN PIZZAS", "name": "Onion & Mushroom Pizza", "description": "Sliced onions & sautéed mushrooms with mozzarella", "price": 289}, {"category": "ARTISAN PIZZAS", "name": "Tandoori / Spicy Paneer Pizza", "description": "Fiery spiced paneer, red paprika & jalapeños", "price": 299}, {"category": "ARTISAN PIZZAS", "name": "OTC Pizza (Onion, Tomato, Capsicum)", "description": "Classic trio of onion, tomato & capsicum with cheese", "price": 259}, {"category": "ARTISAN PIZZAS", "name": "Golden Cheese Corn Pizza", "description": "Sweet golden corn kernels & melted mozzarella", "price": 249}, {"category": "ARTISAN PIZZAS", "name": "Margherita Tomato Pizza", "description": "Classic margherita topped with fresh sliced tomatoes", "price": 239}, {"category": "ARTISAN PIZZAS", "name": "Classic Cheese Margherita", "description": "Rich tomato herb sauce topped with mozzarella cheese", "price": 219}, {"category": "LOADED NACHOS", "name": "Nachos with Fresh Salsa", "description": "Crispy tortilla chips with tangy tomato-onion salsa", "price": 179}, {"category": "LOADED NACHOS", "name": "Nachos with Cheese Dip", "description": "Crunchy nachos with warm melted cheese sauce", "price": 209}, {"category": "LOADED NACHOS", "name": "Mexicana Salsa & Cheese Nachos", "description": "Nachos with zesty Mexican tomato-cheese dip", "price": 219}, {"category": "LOADED NACHOS", "name": "Peri-Peri Cheese Nachos", "description": "Tortilla chips with fiery peri-peri cheese dip", "price": 229}, {"category": "LOADED NACHOS", "name": "Jalapeno Cheese Nachos", "description": "Creamy cheese sauce loaded with spicy jalapeños", "price": 229}, {"category": "LOADED NACHOS", "name": "Loaded Baked Cheese Nachos", "description": "Oven-baked nachos smothered with veggies & bubbling cheese", "price": 259}, {"category": "CAFE MAGGI", "name": "Classic Masala Maggi", "description": "All-time favorite street-style masala Maggi", "price": 119}, {"category": "CAFE MAGGI", "name": "Loaded Cheese Maggi", "description": "Masala Maggi folded with melted cheese & herbs", "price": 149}, {"category": "CAFE MAGGI", "name": "Cheese Paneer Maggi", "description": "Loaded with pan-fried paneer cubes & double cheese", "price": 179}, {"category": "MAIN COURSE — PANEER SPECIALS", "name": "Paneer Pudina Masala", "description": "Cottage cheese in fragrant mint-coriander masala gravy", "price": 339}, {"category": "MAIN COURSE — PANEER SPECIALS", "name": "Achari Paneer", "description": "Paneer in tangy onion-tomato gravy with pickling spices", "price": 339}, {"category": "MAIN COURSE — PANEER SPECIALS", "name": "Paneer Tikka Masala", "description": "Chargrilled paneer tikka in smoky tomato-cream gravy", "price": 369}, {"category": "MAIN COURSE — PANEER SPECIALS", "name": "Paneer Lababdar", "description": "Soft paneer in rich velvety tomato-cashew-cream gravy", "price": 359}, {"category": "MAIN COURSE — PANEER SPECIALS", "name": "Kadai Paneer", "description": "Paneer tossed with bell peppers & coarsely ground kadai masala", "price": 349}, {"category": "MAIN COURSE — PANEER SPECIALS", "name": "Paneer Butter Masala", "description": "Soft paneer in rich, mildly sweet & buttery tomato-cashew makhani gravy", "price": 349}, {"category": "MAIN COURSE — PANEER SPECIALS", "name": "Shahi Paneer", "description": "Royal creamy cashew-khoya mildly sweet paneer gravy", "price": 349}, {"category": "MAIN COURSE — ROYAL & NUT GRAVIES", "name": "Kaju Curry (Red / White Gravy)", "description": "Whole roasted cashews in rich creamy cashew-onion gravy", "price": 389}, {"category": "MAIN COURSE — ROYAL & NUT GRAVIES", "name": "Malai Kofta", "description": "Soft paneer-potato koftas in mildly sweet creamy cashew gravy", "price": 349}, {"category": "MAIN COURSE — ROYAL & NUT GRAVIES", "name": "Navratan Korma", "description": "Royal creamy curry with veggies, paneer, nuts & fruits", "price": 349}, {"category": "MAIN COURSE — VEG & RAJASTHANI SPECIALS", "name": "Lasooni Palak", "description": "Smooth spinach gravy with golden fried garlic tempering", "price": 279}, {"category": "MAIN COURSE — VEG & RAJASTHANI SPECIALS", "name": "Palak Baby Corn", "description": "Tender baby corn in velvety spiced spinach gravy", "price": 299}, {"category": "MAIN COURSE — VEG & RAJASTHANI SPECIALS", "name": "Mushroom Masala", "description": "Button mushrooms simmered in spiced Punjabi gravy", "price": 299}, {"category": "MAIN COURSE — VEG & RAJASTHANI SPECIALS", "name": "Matar Mushroom", "description": "Button mushrooms & green peas in onion-tomato masala", "price": 289}, {"category": "MAIN COURSE — VEG & RAJASTHANI SPECIALS", "name": "Aloo Gobhi / Gobhi Masala", "description": "Cauliflower florets in savory spiced onion-tomato gravy", "price": 249}, {"category": "MAIN COURSE — VEG & RAJASTHANI SPECIALS", "name": "Stuffed Tomato Curry", "description": "Tomatoes stuffed with spiced paneer-potato in rich gravy", "price": 279}, {"category": "MAIN COURSE — VEG & RAJASTHANI SPECIALS", "name": "Rajasthani Gatta Curry", "description": "Besan dumplings in spiced yoghurt-onion Rajasthani gravy", "price": 259}, {"category": "MAIN COURSE — VEG & RAJASTHANI SPECIALS", "name": "Rajasthani Sev Tamatar", "description": "Tangy spicy tomato gravy topped with crunchy Ratlami sev", "price": 239}, {"category": "MAIN COURSE — VEG & RAJASTHANI SPECIALS", "name": "Peshawari Chana Masala", "description": "Hearty chickpeas in aromatic dark spiced Punjabi gravy", "price": 259}, {"category": "MAIN COURSE — VEG & RAJASTHANI SPECIALS", "name": "Mix Veg (Subz Kolhapuri / Handi)", "description": "Assorted seasonal vegetables cooked in rich spiced masala gravy", "price": 269}, {"category": "MAIN COURSE — VEG & RAJASTHANI SPECIALS", "name": "Dal Baati Churma Platter", "description": "4 ghee-dipped baatis, panchmel dal, sweet churma, lasoon chutney & salad", "price": 319}, {"category": "DAL SPECIALS", "name": "Dal Fry", "description": "Yellow lentils tempered with cumin, onion, tomato & ghee", "price": 229}, {"category": "DAL SPECIALS", "name": "Dal Makhani", "description": "Slow-cooked black lentils finished with butter & fresh cream", "price": 289}, {"category": "DAL SPECIALS", "name": "Punjabi Dal Tadka", "description": "Yellow dal finished with smoky desi ghee & red chilli tadka", "price": 249}, {"category": "RAITA & PAPAD", "name": "Boondi Raita", "description": "Whipped curd with crispy spiced boondi & roasted jeera", "price": 129}, {"category": "RAITA & PAPAD", "name": "Veg Mix Raita", "description": "Fresh curd mixed with chopped cucumber, onion & tomato", "price": 139}, {"category": "RAITA & PAPAD", "name": "Pineapple / Mix Fruit Raita", "description": "Sweetened creamy curd with juicy pineapple/fruits", "price": 159}, {"category": "RAITA & PAPAD", "name": "Plain Curd / Raita", "description": "Fresh chilled homemade curd", "price": 99}, {"category": "RAITA & PAPAD", "name": "Roasted Papad", "description": "Crisp roasted urad dal papad", "price": 59}, {"category": "RAITA & PAPAD", "name": "Masala Papad", "description": "Crispy papad topped with spiced onion, tomato & sev", "price": 79}, {"category": "BASMATI RICE & BIRYANI", "name": "Hyderabadi Veg Dum Biryani (with Raita)", "description": "Fragrant basmati rice dum-cooked with spiced veggies & served with raita", "price": 279}, {"category": "BASMATI RICE & BIRYANI", "name": "Heeng Jeera Rice", "description": "Basmati rice sautéed with desi ghee, cumin & heeng", "price": 179}, {"category": "BASMATI RICE & BIRYANI", "name": "South Style Lemon Rice", "description": "Tangy tempered rice with curry leaves & peanuts", "price": 189}, {"category": "BASMATI RICE & BIRYANI", "name": "Kashmiri Pulao", "description": "Aromatic mildly sweet pulao with dry fruits & saffron", "price": 249}, {"category": "BASMATI RICE & BIRYANI", "name": "Matar Pulao", "description": "Fragrant basmati rice cooked with green peas & whole spices", "price": 189}, {"category": "BASMATI RICE & BIRYANI", "name": "Steamed Basmati Rice", "description": "Fluffy steamed long-grain basmati rice", "price": 149}, {"category": "FROM THE CLAY OVEN (INDIAN BREADS)", "name": "Tandoori Roti (Plain)", "description": "Whole wheat clay-oven tandoori roti", "price": 30}, {"category": "FROM THE CLAY OVEN (INDIAN BREADS)", "name": "Tandoori Butter Roti", "description": "Tandoori roti brushed with Amul butter", "price": 35}, {"category": "FROM THE CLAY OVEN (INDIAN BREADS)", "name": "Rajasthani Missi Roti", "description": "Spiced gram flour & wheat tandoori roti", "price": 55}, {"category": "FROM THE CLAY OVEN (INDIAN BREADS)", "name": "Ajwain Tandoori Roti", "description": "Whole wheat roti infused with carom seeds", "price": 45}, {"category": "FROM THE CLAY OVEN (INDIAN BREADS)", "name": "Butter Naan", "description": "Soft refined-flour tandoori naan brushed with butter", "price": 65}, {"category": "FROM THE CLAY OVEN (INDIAN BREADS)", "name": "Butter Garlic Naan", "description": "Soft naan topped with fresh minced garlic & butter", "price": 79}, {"category": "FROM THE CLAY OVEN (INDIAN BREADS)", "name": "Lachha Paratha", "description": "Multi-layered flaky whole wheat tandoori paratha", "price": 69}, {"category": "FROM THE CLAY OVEN (INDIAN BREADS)", "name": "Chur Chur Naan", "description": "Crispy crushed stuffed butter naan", "price": 99}, {"category": "FROM THE CLAY OVEN (INDIAN BREADS)", "name": "Stuffed Naan / Cheese Chilli Naan", "description": "Naan stuffed with spiced potato/paneer or cheese-chilli", "price": 119}, {"category": "FROM THE CLAY OVEN (INDIAN BREADS)", "name": "Amritsari Onion Kulcha", "description": "Crispy tandoori kulcha stuffed with spiced onions", "price": 109}, {"category": "FROM THE CLAY OVEN (INDIAN BREADS)", "name": "Kashmiri Naan", "description": "Sweet naan stuffed with dry fruits, coconut & tutti-frutti", "price": 129}, {"category": "DESSERTS & SIZZLING BROWNIES", "name": "Dessert of the Day", "description": "Chef's freshly prepared daily Indian/continental sweet", "price": 159}, {"category": "DESSERTS & SIZZLING BROWNIES", "name": "Ice Cream Classic (2 Scoops)", "description": "Vanilla / Strawberry / Chocolate (2 scoops)", "price": 119}, {"category": "DESSERTS & SIZZLING BROWNIES", "name": "Ice Cream Premium (2 Scoops)", "description": "Kesar Pista / Butterscotch (2 scoops)", "price": 139}, {"category": "DESSERTS & SIZZLING BROWNIES", "name": "Banarasi Paan Ice Cream (2 Scoops)", "description": "Refreshing traditional paan flavored ice cream (2 scoops)", "price": 149}, {"category": "DESSERTS & SIZZLING BROWNIES", "name": "Hot Walnut Chocolate Brownie", "description": "Warm fudgy chocolate brownie drizzled with chocolate sauce", "price": 179}, {"category": "DESSERTS & SIZZLING BROWNIES", "name": "Warm Brownie with Vanilla Ice Cream", "description": "Fudgy hot brownie topped with cold vanilla ice cream", "price": 219}, {"category": "DESSERTS & SIZZLING BROWNIES", "name": "Sizzling Brownie with Ice Cream", "description": "Hot brownie on a sizzler plate with ice cream & hot fudge", "price": 259}, {"category": "DESSERTS & SIZZLING BROWNIES", "name": "Hot Gulab Jamun (2 pcs)", "description": "Warm soft khoya gulab jamuns in cardamom sugar syrup", "price": 119}, {"category": "DESSERTS & SIZZLING BROWNIES", "name": "Gulab Jamun with Vanilla Ice Cream", "description": "Hot gulab jamun paired with chilled vanilla ice cream scoop", "price": 159}, {"category": "EVENING SNACK COMBOS", "name": "Tandoori Momos & Iced Tea Combo", "description": "1 Tandoori Momos (6 pcs) + 1 Iced Tea (Lemon / Peach)", "price": 299}, {"category": "EVENING SNACK COMBOS", "name": "Chai & Grilled Sandwich Combo", "description": "2 Kulhad Masala Chai + 1 Veg Grilled Sandwich", "price": 279}, {"category": "EVENING SNACK COMBOS", "name": "Cold Coffee & Fries Combo", "description": "1 Classic Cold Coffee + 1 Peri-Peri Fries", "price": 299}, {"category": "EVENING SNACK COMBOS", "name": "Burger, Fries & Mojito Meal", "description": "1 Veg Cheese Tikki Burger + Classic Salted Fries + 1 Virgin Mint Mojito", "price": 369}, {"category": "EVENING SNACK COMBOS", "name": "Pasta & Garlic Bread Duo", "description": "1 White/Pink Sauce Pasta + Cheese Garlic Bread (2 pcs) + 1 Iced Tea", "price": 419}, {"category": "EVENING SNACK COMBOS", "name": "Pizza & Shake Party for 2", "description": "1 OTC / Cheese Corn Pizza + 2 Classic Cold Coffee / Oreo Shake", "price": 519}, {"category": "VALUE LUNCH COMBOS", "name": "Dal Makhani & Naan Lunch Bowl", "description": "Single-Serve Dal Makhani + 2 Butter Naan + Onion Salad & Pickle", "price": 249}, {"category": "VALUE LUNCH COMBOS", "name": "Paneer Butter Masala Lunch Combo", "description": "Single-Serve Paneer Butter Masala + 2 Butter Naan / 3 Butter Roti + Salad", "price": 269}, {"category": "VALUE LUNCH COMBOS", "name": "Indo-Chinese Lunch Bowl", "description": "Chilli Paneer / Veg Manchurian Gravy (Single) + Veg Fried Rice / Hakka Noodles", "price": 249}, {"category": "VALUE LUNCH COMBOS", "name": "Rajasthani Ghar-Jaisa Lunch", "description": "Single-Serve Gatta Curry / Sev Tamatar + Dal Fry + 3 Butter Roti + Buttermilk", "price": 299}, {"category": "VALUE LUNCH COMBOS", "name": "Royal Veg Biryani & Raita Lunch", "description": "Hyderabadi Veg Dum Biryani + Boondi Raita + Roasted Papad + Fresh Lime Soda", "price": 399}, {"category": "VALUE LUNCH COMBOS", "name": "Downtown Executive Lunch Thali", "description": "Paneer Sabzi + Dal Tadka + Mix Veg + Jeera Rice + 2 Butter Roti + 1 Butter Naan + Raita + Gulab Jamun", "price": 349}, {"category": "COUPLE, FAMILY & PARTY DINNER COMBOS", "name": "Solo Comfort Dinner Meal", "description": "Single-Serve Kadai Paneer + Dal Tadka + 2 Butter Naan / Lachha Paratha + Salad", "price": 329}, {"category": "COUPLE, FAMILY & PARTY DINNER COMBOS", "name": "Rooftop Couple Dinner (For 2)", "description": "1 Starter (Paneer Tikka/Honey Chilli Potato) + 1 Paneer Lababdar + 1 Dal Makhani + 4 Butter Naan/Roti + 2 Mocktails", "price": 1049}, {"category": "COUPLE, FAMILY & PARTY DINNER COMBOS", "name": "Chinese Couple Feast (For 2)", "description": "1 Veg Spring Roll / Chilli Paneer + 1 Veg Hakka Noodles + 1 Veg Fried Rice + 2 Virgin Mint Mojito", "price": 799}, {"category": "COUPLE, FAMILY & PARTY DINNER COMBOS", "name": "Sizzler & Dessert Night (For 2)", "description": "1 Paneer Shashlik Sizzler + 1 Cheese Garlic Bread + 2 Mojito/Iced Tea + 1 Sizzling Brownie", "price": 999}, {"category": "COUPLE, FAMILY & PARTY DINNER COMBOS", "name": "Jaipur Family Dinner Pack (For 4)", "description": "1 Tandoori Platter + 1 Paneer Butter Masala + 1 Dal Makhani + 1 Mix Veg + 1 Jeera Rice + 8 Butter Roti/Naan + 1 Boondi Raita", "price": 1799}, {"category": "COUPLE, FAMILY & PARTY DINNER COMBOS", "name": "Rooftop Group Party Pack (For 6)", "description": "1 Tandoori Platter + 1 Chinese Platter + 2 Paneer Main Course + 1 Dal Makhani + 2 Jeera Rice + 12 Assorted Breads + 6 Mocktails + 6 Gulab Jamun", "price": 3399}];
-let category="All",cart={};
-const cats=[...new Set(products.map(x=>x.category))];
-document.getElementById('cats').innerHTML=['All',...cats].map(c=>`<button onclick="category='${c.replace(/'/g,"\\'")}';render()">${c}</button>`).join('');
-function render(){let q=document.getElementById('search').value.toLowerCase();let list=products.filter(x=>(category==='All'||x.category===category)&&(x.name.toLowerCase().includes(q)||x.category.toLowerCase().includes(q)));document.getElementById('items').innerHTML=list.map(x=>`<article class="item"><small>${x.category}</small><h3>${x.name}</h3><p>${x.description}</p><div class="price">₹${x.price}</div><button onclick="add(${products.indexOf(x)})">Add to order</button></article>`).join('')||'<p>No matching dishes found.</p>';drawCart()}
-function add(i){cart[i]=(cart[i]||0)+1;drawCart()}
-function qty(i,d){cart[i]=(cart[i]||0)+d;if(cart[i]<=0)delete cart[i];drawCart()}
-function drawCart(){let ids=Object.keys(cart);document.getElementById('cart').innerHTML=ids.length?ids.map(i=>`<div class="cartline"><span>${products[i].name} · ₹${products[i].price} × ${cart[i]}</span><span><button onclick="qty(${i},-1)">−</button> <button onclick="qty(${i},1)">+</button></span></div>`).join(''):'Your cart is empty.';document.getElementById('total').textContent='Total: ₹'+ids.reduce((s,i)=>s+products[i].price*cart[i],0)}
-function sendOrder(){let ids=Object.keys(cart),name=document.getElementById('customer').value.trim(),mobile=document.getElementById('mobile').value.trim();if(!ids.length)return alert('Add items to your order first.');if(!name||!mobile)return alert('Enter name and mobile number.');let total=ids.reduce((s,i)=>s+products[i].price*cart[i],0);let msg='DOWNTOWN RESTAURANT ORDER%0AName: '+name+'%0AMobile: '+mobile+'%0AType: '+document.getElementById('kind').value+'%0APayment: '+document.getElementById('pay').value+'%0A';ids.forEach(i=>msg+='%0A'+products[i].name+' x '+cart[i]+' = Rs '+products[i].price*cart[i]);msg+='%0A TOTAL: Rs '+total+'%0ANotes: '+document.getElementById('address').value;window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(decodeURIComponent(msg)),'_blank')}
-function booking(){let n=bn.value,p=bp.value,d=bd.value,t=bt.value,g=bg.value;if(!n||!p||!d||!t||!g)return alert('Please complete the booking details.');let msg=`Downtown table booking%0AName: ${n}%0AMobile: ${p}%0ADate: ${d}%0ATime: ${t}%0AGuests: ${g}`;window.open('https://wa.me/'+WA+'?text='+msg,'_blank')}
-render();
-</script></body></html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DOWNTOWN — Restaurant Cafe & Rooftop | Jagatpura, Jaipur</title>
+  <meta name="description" content="100% Pure Vegetarian Cafe, Lounge & Rooftop in Jagatpura, Jaipur behind World Trade Park (WTP). Live music, birthday setups, artisanal coffee & direct WhatsApp ordering." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0a09;
+      --card: #151310;
+      --card-hover: #1d1a16;
+      --gold: #eab308;
+      --gold-dark: #ca8a04;
+      --text: #f5f2ec;
+      --muted: #a39b8e;
+      --border: #2a251e;
+      --veg: #16a34a;
+      --whatsapp: #25d366;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      padding-bottom: 76px;
+    }
+    h1, h2, h3, .serif { font-family: 'Playfair Display', serif; }
+
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(11, 10, 9, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); }
+    .brand-logo {
+      width: 44px; height: 44px; border-radius: 50%;
+      object-fit: cover; border: 2px solid var(--gold);
+      box-shadow: 0 0 12px rgba(234, 179, 8, 0.35);
+      background: #1a1712; display: flex; align-items: center; justify-content: center;
+      font-weight: 700; color: var(--gold); font-size: 14px;
+    }
+    .brand-text .title { font-family: 'Playfair Display', serif; font-size: 1.2rem; letter-spacing: 2px; font-weight: 700; color: #fff; line-height: 1.1; }
+    .brand-text .sub { font-size: 0.65rem; letter-spacing: 1.5px; color: var(--gold); text-transform: uppercase; }
+
+    .nav-links { display: none; gap: 20px; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--gold); }
+    .menu-toggle { background: none; border: none; color: var(--text); font-size: 1.6rem; cursor: pointer; }
+
+    .mobile-menu {
+      position: fixed; inset: 0; background: #0b0a09; z-index: 200;
+      display: none; flex-direction: column; padding: 24px; overflow-y: auto;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+    .mobile-menu a {
+      color: var(--text); text-decoration: none; font-size: 1.25rem;
+      padding: 13px 0; border-bottom: 1px solid var(--border); font-family: 'Playfair Display', serif;
+    }
+
+    .hero {
+      position: relative; padding: 72px 20px 64px; text-align: center;
+      background: linear-gradient(180deg, rgba(11,10,9,0.72), rgba(11,10,9,0.96)),
+                  url('26506.jpg') center/cover no-repeat;
+      border-bottom: 1px solid var(--border);
+    }
+    .eyebrow { color: var(--gold); font-size: 0.78rem; letter-spacing: 2px; text-transform: uppercase; font-weight: 600; margin-bottom: 12px; }
+    .hero h1 { font-size: 2.3rem; line-height: 1.15; margin-bottom: 16px; color: #fff; }
+    .hero p { color: #d6d0c4; max-width: 600px; margin: 0 auto 22px; font-size: 0.98rem; }
+    .badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 28px; }
+    .badge {
+      background: rgba(21,19,16,0.88); border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 999px; font-size: 0.82rem; color: #f5f2ec;
+    }
+    .badge.veg { border-color: rgba(22,163,74,0.5); color: #86efac; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 22px; border-radius: 10px; font-weight: 600; font-size: 0.95rem;
+      text-decoration: none; cursor: pointer; border: none; transition: 0.2s;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-gold:hover { background: var(--gold-dark); }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+    .btn-wa { background: var(--whatsapp); color: #052e16; }
+
+    section { max-width: 1100px; margin: 0 auto; padding: 52px 20px; }
+    .sec-head { text-align: center; margin-bottom: 30px; }
+    .sec-head h2 { font-size: 2rem; color: #fff; margin-bottom: 8px; }
+    .sec-head p { color: var(--muted); max-width: 580px; margin: 0 auto; font-size: 0.95rem; }
+
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; }
+    .feature-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+    .feature-card h4 { color: var(--gold); font-size: 0.95rem; margin-bottom: 4px; }
+    .feature-card p { color: var(--muted); font-size: 0.82rem; }
+
+    .two-col { display: grid; grid-template-columns: 1fr; gap: 22px; align-items: start; }
+    .glance-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; }
+    .glance-row { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--border); gap: 12px; font-size: 0.9rem; }
+    .glance-row:last-child { border-bottom: none; }
+    .glance-row span:first-child { color: var(--muted); }
+    .glance-row span:last-child { color: #fff; font-weight: 600; text-align: right; }
+
+    .menu-controls { display: flex; flex-direction: column; gap: 14px; margin-bottom: 24px; }
+    .search-box {
+      width: 100%; padding: 13px 16px; border-radius: 10px;
+      background: var(--card); border: 1px solid var(--border); color: var(--text); font-size: 0.95rem;
+    }
+    .search-box:focus { outline: none; border-color: var(--gold); }
+    .pills { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; }
+    .pill {
+      white-space: nowrap; padding: 8px 16px; border-radius: 999px;
+      background: var(--card); border: 1px solid var(--border); color: var(--muted);
+      font-size: 0.85rem; cursor: pointer; font-weight: 500;
+    }
+    .pill.active { background: var(--gold); color: #111; border-color: var(--gold); font-weight: 600; }
+
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+    .dish-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .dish-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+    .veg-dot {
+      width: 14px; height: 14px; border: 1.5px solid var(--veg); border-radius: 3px;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .veg-dot::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--veg); }
+    .dish-cat { font-size: 0.72rem; color: var(--gold); text-transform: uppercase; letter-spacing: 0.8px; }
+    .dish-card h3 { font-size: 1.1rem; margin-bottom: 4px; color: #fff; }
+    .dish-card p { font-size: 0.84rem; color: var(--muted); margin-bottom: 14px; }
+    .dish-bottom { display: flex; align-items: center; justify-content: space-between; }
+    .price { font-size: 1.05rem; font-weight: 700; color: var(--gold); }
+    .add-btn {
+      padding: 8px 14px; border-radius: 8px; background: var(--gold); color: #111;
+      border: none; font-weight: 600; font-size: 0.84rem; cursor: pointer;
+    }
+
+    .cart-box {
+      background: var(--card); border: 1px solid var(--gold); border-radius: 16px; padding: 24px;
+    }
+    .cart-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 0; border-bottom: 1px solid var(--border); gap: 10px;
+    }
+    .qty-controls { display: flex; align-items: center; gap: 8px; }
+    .qty-btn {
+      width: 28px; height: 28px; border-radius: 6px; background: #26221c;
+      color: #fff; border: 1px solid var(--border); cursor: pointer; font-weight: 700;
+    }
+    .cart-total { display: flex; justify-content: space-between; font-size: 1.2rem; font-weight: 700; margin: 18px 0; color: var(--gold); }
+
+    .review-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .review-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+    .review-card h4 { font-family: 'Playfair Display', serif; font-size: 1.15rem; margin-bottom: 8px; color: #fff; }
+    .review-card p { font-size: 0.88rem; color: var(--muted); margin-bottom: 12px; }
+    .review-meta { font-size: 0.78rem; color: var(--gold); }
+
+    .form-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; max-width: 680px; margin: 0 auto; }
+    .form-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 6px; }
+    input, select, textarea {
+      width: 100%; padding: 12px 14px; border-radius: 10px;
+      background: #0f0d0b; border: 1px solid var(--border); color: var(--text); font-size: 0.95rem;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--gold); }
+
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+    .gallery-card {
+      position: relative; border-radius: 14px; overflow: hidden;
+      border: 1px solid var(--border); background: var(--card); cursor: pointer;
+    }
+    .gallery-card img, .gallery-card video {
+      width: 100%; height: 240px; object-fit: cover; display: block;
+    }
+    .gallery-tag {
+      position: absolute; bottom: 10px; left: 10px;
+      background: rgba(11,10,9,0.85); color: var(--gold);
+      border: 1px solid rgba(234,179,8,0.4); padding: 4px 10px;
+      border-radius: 999px; font-size: 0.75rem; font-weight: 600;
+    }
+
+    .contact-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    .info-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; }
+    .info-item { margin-bottom: 16px; }
+    .info-item span { display: block; color: var(--gold); font-size: 0.78rem; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 2px; }
+    .info-item a { color: var(--text); text-decoration: none; }
+    .map-frame { width: 100%; height: 300px; border: 0; border-radius: 14px; filter: invert(90%) hue-rotate(180deg); }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 36px 20px; text-align: center;
+      color: var(--muted); font-size: 0.85rem;
+    }
+    .footer-logo { width: 58px; height: 58px; margin: 0 auto 12px; }
+    .owner-link {
+      display: inline-block; margin-top: 12px; font-size: 0.75rem;
+      color: #5c5448; text-decoration: none;
+    }
+    .owner-link:hover { color: var(--gold); }
+
+    .sticky-bar {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 90;
+      background: #12100d; border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; padding: 10px 12px;
+    }
+    .sticky-bar a {
+      text-align: center; padding: 10px 6px; border-radius: 10px;
+      text-decoration: none; font-size: 0.82rem; font-weight: 600;
+    }
+    .sb-call { background: #1f1b16; color: var(--text); border: 1px solid var(--border); }
+    .sb-order { background: var(--gold); color: #111; }
+    .sb-res { background: var(--whatsapp); color: #052e16; }
+
+    @media (min-width: 768px) {
+      .nav-links { display: flex; }
+      .menu-toggle { display: none; }
+      .hero h1 { font-size: 3.3rem; }
+      .two-col { grid-template-columns: 1.2fr 1fr; }
+      .form-grid { grid-template-columns: 1fr 1fr; }
+      .form-grid .full { grid-column: 1 / -1; }
+      .contact-grid { grid-template-columns: 1fr 1fr; }
+      .sticky-bar { display: none; }
+      body { padding-bottom: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="#home" class="brand">
+      <img src="28017.png" alt="Downtown Logo" class="brand-logo"
+           onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+      <div class="brand-logo" style="display:none;">DT</div>
+      <div class="brand-text">
+        <div class="title">DOWNTOWN</div>
+        <div class="sub">Restaurant Cafe & Rooftop</div>
+      </div>
+    </a>
+
+    <nav class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#menu">Menu</a>
+      <a href="#order">Order</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#reservation">Reservation</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <button class="menu-toggle" onclick="toggleMenu()" aria-label="Open Menu">☰</button>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu-header">
+      <div class="brand">
+        <img src="28017.png" alt="Downtown Logo" class="brand-logo"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+        <div class="brand-logo" style="display:none;">DT</div>
+        <div class="brand-text">
+          <div class="title">DOWNTOWN</div>
+          <div class="sub">Jagatpura, Jaipur</div>
+        </div>
+      </div>
+      <button class="menu-toggle" onclick="toggleMenu()" aria-label="Close Menu">✕</button>
+    </div>
+    <a href="#home" onclick="toggleMenu()">Home</a>
+    <a href="#about" onclick="toggleMenu()">About</a>
+    <a href="#menu" onclick="toggleMenu()">Menu</a>
+    <a href="#order" onclick="toggleMenu()">Order / Cart</a>
+    <a href="#reviews" onclick="toggleMenu()">Guest Reviews</a>
+    <a href="#reservation" onclick="toggleMenu()">Table Reservation</a>
+    <a href="#gallery" onclick="toggleMenu()">Gallery</a>
+    <a href="#contact" onclick="toggleMenu()">Contact & Map</a>
+  </div>
+
+  <div class="hero" id="home">
+    <div class="eyebrow">Cafe • Lounge • Rooftop • Jagatpura, Jaipur</div>
+    <h1>Jaipur's Ultimate Pure Veg Rooftop & Lounge Experience</h1>
+    <p>Good vibes, live music, artisanal coffee, and delicious pure vegetarian food behind World Trade Park, NRI Choraha, Jagatpura.</p>
+    <div class="badges">
+      <span class="badge">⭐ 4.3 Rating (350+ Google Reviews)</span>
+      <span class="badge veg">● 100% Pure Veg</span>
+      <span class="badge">🕚 Open Daily • Closes 11:30 PM</span>
+    </div>
+    <div class="cta-row">
+      <a href="#reservation" class="btn btn-gold">Reserve a Table on WhatsApp</a>
+      <a href="#menu" class="btn btn-outline">Explore Menu ↓</a>
+    </div>
+  </div>
+
+  <section>
+    <div class="features-grid">
+      <div class="feature-card"><h4>Rooftop Seating</h4><p>Open-air evening view</p></div>
+      <div class="feature-card"><h4>Live Music</h4><p>Acoustic performances</p></div>
+      <div class="feature-card"><h4>100% Pure Veg</h4><p>Breakfast to dinner</p></div>
+      <div class="feature-card"><h4>Birthday Setups</h4><p>Group celebrations</p></div>
+      <div class="feature-card"><h4>Work-Friendly</h4><p>Wi-Fi & artisanal coffee</p></div>
+      <div class="feature-card"><h4>Open Till 11:30 PM</h4><p>Seven days a week</p></div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="two-col">
+      <div>
+        <div class="eyebrow">Re-Opened Under New Management</div>
+        <h2 style="font-size:2rem; color:#fff; margin-bottom:14px;">A Warm Corner of Jaipur, Above the City Buzz</h2>
+        <p style="color:var(--muted); margin-bottom:14px;">
+          Tucked just behind World Trade Park at NRI Choraha, Downtown Cafe Lounge & Rooftop brings together unhurried daytime coffee hours and lively evening rooftop dining under one roof. Every detail focuses on fresh pure vegetarian plates, attentive table service, and relaxed acoustics.
+        </p>
+        <p style="color:var(--muted);">
+          Drop in solo with your laptop and a cold coffee shake, gather your family for North Indian combos, or linger past sunset on the terrace for live performances and birthday celebrations.
+        </p>
+      </div>
+      <div class="glance-card">
+        <h3 style="color:#fff; margin-bottom:12px;">At a Glance</h3>
+        <div class="glance-row"><span>Google Rating</span><span>4.3 / 5 (350+ reviews)</span></div>
+        <div class="glance-row"><span>Cuisine</span><span>100% Pure Vegetarian</span></div>
+        <div class="glance-row"><span>Opening Hours</span><span>Open Daily till 11:30 PM</span></div>
+        <div class="glance-row"><span>Neighbourhood</span><span>Jagatpura (Behind WTP)</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu">
+    <div class="sec-head">
+      <div class="eyebrow">100% Pure Vegetarian Kitchen</div>
+      <h2>Our Food Menu</h2>
+      <p>Search dishes or filter by category. Add items to your cart and place your order directly on WhatsApp.</p>
+    </div>
+
+    <div class="menu-controls">
+      <input type="text" id="searchInput" class="search-box" placeholder="Search dishes (e.g., Paneer, Coffee, Chowmein)..." oninput="renderMenu()" />
+      <div class="pills" id="categoryPills"></div>
+    </div>
+
+    <div class="menu-grid" id="menuGrid"></div>
+  </section>
+
+  <section id="order">
+    <div class="sec-head">
+      <div class="eyebrow">Direct WhatsApp Ordering</div>
+      <h2>Your Order Cart</h2>
+      <p>Review your selected dishes and send your order straight to our kitchen at <strong>+91 98875 28266</strong>.</p>
+    </div>
+
+    <div class="cart-box">
+      <div id="cartItems"><p style="color:var(--muted); text-align:center;">Your cart is empty. Add items from the menu above.</p></div>
+      <div class="cart-total">
+        <span>Total</span>
+        <span id="cartTotal">₹0</span>
+      </div>
+      <div class="form-grid">
+        <div>
+          <label>Your Name</label>
+          <input type="text" id="orderName" placeholder="e.g. Aarav Sharma" />
+        </div>
+        <div>
+          <label>Phone Number</label>
+          <input type="tel" id="orderPhone" placeholder="10-digit mobile number" />
+        </div>
+        <div class="full">
+          <label>Table No. / Delivery Address / Instructions</label>
+          <input type="text" id="orderNote" placeholder="e.g. Rooftop Table 4 or less spicy" />
+        </div>
+      </div>
+      <div style="margin-top:16px;">
+        <button class="btn btn-wa" style="width:100%;" onclick="sendWhatsAppOrder()">Place Order on WhatsApp</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <div class="sec-head">
+      <div class="eyebrow">Guest Reviews</div>
+      <h2>Loved by Jaipur Diners</h2>
+      <p>4.3 ★★★★☆ based on 350+ Google Reviews — Fresh Starters, Unique Aesthetics, Rooftop View & Friendly Staff.</p>
+    </div>
+    <div class="review-grid">
+      <div class="review-card">
+        <h4>Fresh Starters & Pure Veg Kitchen</h4>
+        <p>Guests consistently highlight the crisp starters, veg chowmein, cheesy garlic bread, and dependable pure vegetarian preparation across brunch and dinner.</p>
+        <div class="review-meta">Food & Coffee • Google Reviews</div>
+      </div>
+      <div class="review-card">
+        <h4>Rooftop Ambiance & Unique Aesthetics</h4>
+        <p>Warm evening lighting, open-air lounge seating behind World Trade Park, and tasteful interiors make it a favourite hangout spot in Jagatpura.</p>
+        <div class="review-meta">Ambience • Rooftop Visitors</div>
+      </div>
+      <div class="review-card">
+        <h4>Birthday Nights & Friendly Hospitality</h4>
+        <p>Thoughtful table arrangements, attentive staff, and a welcoming live-music atmosphere earn repeat recommendations for birthdays and group catch-ups.</p>
+        <div class="review-meta">Service & Events • Celebrations</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reservation">
+    <div class="sec-head">
+      <div class="eyebrow">Table Reservations</div>
+      <h2>Reserve Your Evening Under the Lights</h2>
+      <p>Send a ready-to-confirm booking request directly to our team at <strong>+91 94627 16814</strong>.</p>
+    </div>
+
+    <div class="form-card">
+      <div class="form-grid">
+        <div>
+          <label>Full Name</label>
+          <input type="text" id="resName" placeholder="e.g. Aarav Sharma" />
+        </div>
+        <div>
+          <label>Mobile Number</label>
+          <input type="tel" id="resPhone" placeholder="10-digit mobile number" />
+        </div>
+        <div>
+          <label>Date</label>
+          <input type="date" id="resDate" />
+        </div>
+        <div>
+          <label>Number of Guests</label>
+          <input type="number" id="resGuests" min="1" value="2" />
+        </div>
+        <div>
+          <label>Occasion</label>
+          <select id="resOccasion">
+            <option>Casual Hangout</option>
+            <option>Birthday Celebration</option>
+            <option>Anniversary Dinner</option>
+            <option>Family Get-Together</option>
+            <option>Business / Group Party</option>
+          </select>
+        </div>
+        <div>
+          <label>Preferred Time Slot</label>
+          <select id="resSlot">
+            <option>12:00 PM – 3:00 PM (Lunch)</option>
+            <option>3:30 PM – 6:00 PM (Evening Cafe)</option>
+            <option selected>6:30 PM – 9:00 PM (Evening Rooftop)</option>
+            <option>9:00 PM – 11:30 PM (Late Dinner)</option>
+          </select>
+        </div>
+      </div>
+      <div style="margin-top:18px;">
+        <button class="btn btn-gold" style="width:100%;" onclick="sendReservation()">Confirm Booking via WhatsApp</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="sec-head">
+      <div class="eyebrow">Ambience, Parties & Reels</div>
+      <h2>Our Restaurant & Rooftop Gallery</h2>
+      <p>Real moments from Downtown Cafe Lounge & Rooftop — birthday setups, lounge bar, dance floor, and celebrations.</p>
+    </div>
+
+    <div class="pills" style="justify-content:center; margin-bottom:20px;">
+      <button class="pill active" onclick="filterGallery('all', this)">All</button>
+      <button class="pill" onclick="filterGallery('photo', this)">Photos</button>
+      <button class="pill" onclick="filterGallery('video', this)">Videos</button>
+    </div>
+
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </section>
+
+  <div id="lightbox" style="display:none; position:fixed; inset:0; z-index:300; background:rgba(0,0,0,0.92); align-items:center; justify-content:center; padding:16px;" onclick="closeLightbox(event)">
+    <div style="position:relative; max-width:900px; width:100%; text-align:center;">
+      <button onclick="forceCloseLightbox()" style="position:absolute; top:-42px; right:0; background:#eab308; color:#111; border:none; border-radius:8px; padding:6px 12px; font-weight:700; cursor:pointer;">✕ Close</button>
+      <div id="lightboxBody"></div>
+      <p id="lightboxCaption" style="color:#f5f2ec; margin-top:10px; font-size:0.95rem;"></p>
+    </div>
+  </div>
+
+  <section id="contact">
+    <div class="sec-head">
+      <div class="eyebrow">Location & Hours</div>
+      <h2>Visit Us in Jagatpura</h2>
+      <p>Conveniently located at NRI Choraha right behind World Trade Park (WTP), Jaipur.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="info-card">
+        <div class="info-item">
+          <span>Address</span>
+          Sony Highest, Plot No. 8, NRI Choraha, Santosh Vihar Colony, Jagatpura, Jaipur, Rajasthan 302017
+        </div>
+        <div class="info-item">
+          <span>Order / WhatsApp</span>
+          <a href="tel:+919887528266">+91 98875 28266</a>
+        </div>
+        <div class="info-item">
+          <span>Table Booking / Call</span>
+          <a href="tel:+919462716814">+91 94627 16814</a>
+        </div>
+        <div class="info-item">
+          <span>Email</span>
+          <a href="mailto:Downtowncaferooftop@gmail.com">Downtowncaferooftop@gmail.com</a>
+        </div>
+        <div class="info-item">
+          <span>Hours</span>
+          Open Daily • Closes 11:30 PM
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:16px;">
+          <a class="btn btn-gold" target="_blank" rel="noopener" href="https://maps.google.com/?q=Downtown+Cafe+Lounge+Rooftop+Jagatpura+Jaipur">Get Directions</a>
+          <a class="btn btn-outline" target="_blank" rel="noopener" href="https://www.instagram.com/">Instagram</a>
+        </div>
+      </div>
+
+      <div class="info-card" style="padding:12px;">
+        <iframe class="map-frame" loading="lazy" allowfullscreen
+          src="https://maps.google.com/maps?q=NRI%20Choraha%20Jagatpura%20Jaipur&t=&z=14&ie=UTF8&iwloc=&output=embed">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <img src="28017.png" alt="Downtown Logo" class="brand-logo footer-logo"
+         onerror="this.style.display='none';" />
+    <div style="color:#fff; font-family:'Playfair Display',serif; font-size:1.2rem; letter-spacing:2px;">DOWNTOWN</div>
+    <p style="margin:6px 0;">Restaurant Cafe & Rooftop • Jagatpura, Jaipur</p>
+    <p>© 2026 Downtown Cafe Lounge & Rooftop. All rights reserved.</p>
+    <a href="admin.html" class="owner-link">🔒 Owner Panel</a>
+  </footer>
+
+  <div class="sticky-bar">
+    <a href="tel:+919462716814" class="sb-call">📞 Call Now</a>
+    <a href="#order" class="sb-order">🛒 Cart (<span id="mobileCartCount">0</span>)</a>
+    <a href="#reservation" class="sb-res">📅 Reserve</a>
+  </div>
+
+  <script>
+    const ORDER_WA = "919887528266";
+    const BOOKING_WA = "919462716814";
+    const FALLBACK_DATA = {"menu": [{"id": 1, "name": "Black Coffee", "cat": "Hot Beverages", "price": 99, "desc": "Freshly brewed classic black coffee"}, {"id": 2, "name": "Hot Coffee (Cappuccino)", "cat": "Hot Beverages", "price": 139, "desc": "Rich frothy hot coffee"}, {"id": 3, "name": "Cold Coffee with Ice Cream", "cat": "Cold Coffee & Shakes", "price": 219, "desc": "Cold coffee topped with vanilla ice cream"}, {"id": 4, "name": "Strawberry Shake", "cat": "Cold Coffee & Shakes", "price": 189, "desc": "Thick creamy strawberry milkshake"}, {"id": 5, "name": "Veg Chowmein", "cat": "Starters & Wok", "price": 199, "desc": "Wok-tossed noodles with crisp veggies & soy-garlic"}, {"id": 6, "name": "Garlic Bread with Cheese", "cat": "Starters & Wok", "price": 219, "desc": "Toasted garlic herb baguette with melted mozzarella"}, {"id": 7, "name": "Paneer Tikka", "cat": "Starters & Wok", "price": 250, "desc": "Smoky char-grilled cottage cheese cubes"}, {"id": 8, "name": "Veg Manchurian (Dry/Gravy)", "cat": "Starters & Wok", "price": 200, "desc": "Crispy veg balls tossed in classic Indo-Chinese sauce"}, {"id": 9, "name": "Lemon Chilli Paneer", "cat": "Starters & Wok", "price": 289, "desc": "Zesty lemon & green chilli tossed cottage cheese"}, {"id": 10, "name": "Chilli Mushroom (Dry/Gravy)", "cat": "Starters & Wok", "price": 269, "desc": "Button mushrooms tossed with capsicum & onion"}, {"id": 11, "name": "Paneer Butter Masala", "cat": "Main Course", "price": 280, "desc": "Rich creamy tomato gravy with soft paneer"}, {"id": 12, "name": "Veg Biryani", "cat": "Main Course", "price": 220, "desc": "Hyderabadi style veg dum biryani with raita"}, {"id": 13, "name": "Executive Lunch Thali", "cat": "Combos & Thali", "price": 349, "desc": "Paneer Sabzi + Dal Tadka + Mix Veg + Rice + Roti + Sweet"}, {"id": 14, "name": "Solo Comfort Dinner Meal", "cat": "Combos & Thali", "price": 329, "desc": "Kadai Paneer + Dal Tadka + 2 Butter Naan + Salad"}, {"id": 15, "name": "Hot Walnut Chocolate Brownie", "cat": "Desserts", "price": 179, "desc": "Warm fudgy brownie drizzled with chocolate sauce"}, {"id": 16, "name": "Warm Brownie with Ice Cream", "cat": "Desserts", "price": 219, "desc": "Hot brownie topped with cold vanilla ice cream"}], "gallery": [{"id": 101, "type": "photo", "src": "26506.jpg", "tag": "Lounge Interior", "caption": "Downtown Lounge Interior & Seating"}, {"id": 102, "type": "photo", "src": "26513.jpg", "tag": "Birthday Setup", "caption": "Balloon Arch Birthday Setup"}, {"id": 103, "type": "photo", "src": "26509.jpg", "tag": "Party Decor", "caption": "Better Together Celebration Decor"}, {"id": 104, "type": "photo", "src": "26511.jpg", "tag": "Festive Vibes", "caption": "Festive Celebration at Downtown"}, {"id": 105, "type": "photo", "src": "26514.jpg", "tag": "Neon Setup", "caption": "Neon Happy Birthday Arch"}, {"id": 106, "type": "photo", "src": "25879.jpg", "tag": "Lounge Bar", "caption": "Downtown Bar Counter & Seating"}, {"id": 107, "type": "photo", "src": "26510.jpg", "tag": "Red & Black Theme", "caption": "Red & Black Party Decor"}, {"id": 108, "type": "photo", "src": "25866.jpg", "tag": "Dance Floor", "caption": "Disco Lights & Dance Floor"}, {"id": 109, "type": "photo", "src": "26508.jpg", "tag": "Neon Ambience", "caption": "Neon Sign & Bar Counter"}, {"id": 110, "type": "video", "src": "26494.mp4", "tag": "▶ Party Video 1", "caption": "Downtown Party Clip"}, {"id": 111, "type": "video", "src": "26497.mp4", "tag": "▶ Lounge Video 2", "caption": "Downtown Lounge Tour"}]};
+
+    let menuData = FALLBACK_DATA.menu;
+    let galleryData = FALLBACK_DATA.gallery;
+    let activeCat = "All";
+    let activeGalleryFilter = "all";
+    let cart = {};
+
+    function esc(str) {
+      return String(str || "").replace(/[&<>"']/g, s => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[s]));
+    }
+
+    function toggleMenu() {
+      document.getElementById("mobileMenu").classList.toggle("open");
+    }
+
+    function renderPills() {
+      const cats = ["All", ...new Set(menuData.map(i => i.cat))];
+      const wrap = document.getElementById("categoryPills");
+      wrap.innerHTML = cats.map(c =>
+        `<button class="pill ${c === activeCat ? 'active' : ''}" onclick="setCat('${esc(c)}')">${esc(c)}</button>`
+      ).join("");
+    }
+
+    function setCat(c) {
+      activeCat = c;
+      renderPills();
+      renderMenu();
+    }
+
+    function renderMenu() {
+      const q = document.getElementById("searchInput").value.toLowerCase().trim();
+      const filtered = menuData.filter(item =>
+        (activeCat === "All" || item.cat === activeCat) &&
+        (item.name.toLowerCase().includes(q) || (item.desc || "").toLowerCase().includes(q))
+      );
+      const grid = document.getElementById("menuGrid");
+      grid.innerHTML = filtered.length ? filtered.map(item => `
+        <div class="dish-card">
+          <div>
+            <div class="dish-top">
+              <span class="veg-dot" title="Pure Veg"></span>
+              <span class="dish-cat">${esc(item.cat)}</span>
+            </div>
+            <h3>${esc(item.name)}</h3>
+            <p>${esc(item.desc)}</p>
+          </div>
+          <div class="dish-bottom">
+            <span class="price">₹${item.price}</span>
+            <button class="add-btn" onclick="addToCart(${item.id})">+ Add</button>
+          </div>
+        </div>
+      `).join("") : `<p style="color:var(--muted);">No dishes found.</p>`;
+    }
+
+    function addToCart(id) {
+      cart[id] = (cart[id] || 0) + 1;
+      renderCart();
+    }
+
+    function changeQty(id, delta) {
+      cart[id] = (cart[id] || 0) + delta;
+      if (cart[id] <= 0) delete cart[id];
+      renderCart();
+    }
+
+    function renderCart() {
+      const box = document.getElementById("cartItems");
+      const ids = Object.keys(cart);
+      let total = 0, count = 0;
+
+      if (!ids.length) {
+        box.innerHTML = `<p style="color:var(--muted); text-align:center;">Your cart is empty. Add items from the menu above.</p>`;
+      } else {
+        box.innerHTML = ids.map(id => {
+          const item = menuData.find(x => String(x.id) === String(id));
+          if (!item) return "";
+          const qty = cart[id];
+          total += item.price * qty;
+          count += qty;
+          return `
+            <div class="cart-item">
+              <div>
+                <strong>${esc(item.name)}</strong>
+                <div style="font-size:0.82rem; color:var(--muted);">₹${item.price} × ${qty} = ₹${item.price * qty}</div>
+              </div>
+              <div class="qty-controls">
+                <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
+                <span>${qty}</span>
+                <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      document.getElementById("cartTotal").textContent = "₹" + total;
+      document.getElementById("mobileCartCount").textContent = count;
+    }
+
+    function renderGallery() {
+      const grid = document.getElementById("galleryGrid");
+      const items = galleryData.filter(g => activeGalleryFilter === "all" || g.type === activeGalleryFilter);
+      if (!items.length) {
+        grid.innerHTML = `<p style="color:var(--muted); text-align:center;">No gallery items found.</p>`;
+        return;
+      }
+      grid.innerHTML = items.map((g, idx) => {
+        const media = g.type === "video"
+          ? `<video src="${esc(g.src)}" muted playsinline preload="metadata"></video>`
+          : `<img src="${esc(g.src)}" alt="${esc(g.caption || g.tag)}" loading="lazy" />`;
+        return `
+          <div class="gallery-card" data-type="${esc(g.type)}" onclick="openLightboxByIndex(${galleryData.indexOf(g)})">
+            ${media}
+            <span class="gallery-tag">${esc(g.tag || (g.type === 'video' ? '▶ Video' : 'Photo'))}</span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function filterGallery(type, btn) {
+      activeGalleryFilter = type;
+      document.querySelectorAll('#gallery .pill').forEach(p => p.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderGallery();
+    }
+
+    function openLightboxByIndex(idx) {
+      const g = galleryData[idx];
+      if (!g) return;
+      const box = document.getElementById('lightbox');
+      const body = document.getElementById('lightboxBody');
+      document.getElementById('lightboxCaption').textContent = g.caption || g.tag || "";
+      if (g.type === 'video') {
+        body.innerHTML = `<video src="${esc(g.src)}" controls autoplay playsinline style="max-height:78vh; max-width:100%; border-radius:12px;"></video>`;
+      } else {
+        body.innerHTML = `<img src="${esc(g.src)}" alt="${esc(g.caption || '')}" style="max-height:78vh; max-width:100%; border-radius:12px;" />`;
+      }
+      box.style.display = 'flex';
+    }
+
+    function forceCloseLightbox() {
+      document.getElementById('lightboxBody').innerHTML = '';
+      document.getElementById('lightbox').style.display = 'none';
+    }
+
+    function closeLightbox(e) {
+      if (e.target.id === 'lightbox') forceCloseLightbox();
+    }
+
+    function sendWhatsAppOrder() {
+      const ids = Object.keys(cart);
+      if (!ids.length) {
+        alert("Please add at least one dish to your cart.");
+        return;
+      }
+      const name = document.getElementById("orderName").value.trim() || "Guest";
+      const phone = document.getElementById("orderPhone").value.trim();
+      const note = document.getElementById("orderNote").value.trim();
+
+      let lines = ["*New Order — DOWNTOWN Cafe & Rooftop*"];
+      let total = 0;
+      ids.forEach(id => {
+        const item = menuData.find(x => String(x.id) === String(id));
+        if (!item) return;
+        const qty = cart[id];
+        total += item.price * qty;
+        lines.push(`• ${item.name} x ${qty} = ₹${item.price * qty}`);
+      });
+      lines.push("\n*Total:* ₹" + total);
+      lines.push("*Name:* " + name);
+      if (phone) lines.push("*Phone:* " + phone);
+      if (note) lines.push("*Note/Table:* " + note);
+
+      window.open(`https://wa.me/${ORDER_WA}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank");
+    }
+
+    function sendReservation() {
+      const name = document.getElementById("resName").value.trim() || "Guest";
+      const phone = document.getElementById("resPhone").value.trim();
+      const date = document.getElementById("resDate").value || "Today";
+      const guests = document.getElementById("resGuests").value || "2";
+      const occasion = document.getElementById("resOccasion").value;
+      const slot = document.getElementById("resSlot").value;
+
+      const msg = `*Table Reservation — DOWNTOWN*\n• Name: ${name}\n• Mobile: ${phone}\n• Date: ${date}\n• Guests: ${guests}\n• Occasion: ${occasion}\n• Time Slot: ${slot}`;
+      window.open(`https://wa.me/${BOOKING_WA}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    const dateInput = document.getElementById("resDate");
+    if (dateInput) dateInput.value = new Date().toISOString().split("T")[0];
+
+    async function loadLiveData() {
+      try {
+        const res = await fetch("data.json?t=" + Date.now(), { cache: "no-store" });
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data.menu)) menuData = data.menu;
+          if (Array.isArray(data.gallery)) galleryData = data.gallery;
+        }
+      } catch (e) {
+        // Fallback to embedded data
+      }
+      renderPills();
+      renderMenu();
+      renderCart();
+      renderGallery();
+    }
+
+    loadLiveData();
+  </script>
+</body>
+</html>
