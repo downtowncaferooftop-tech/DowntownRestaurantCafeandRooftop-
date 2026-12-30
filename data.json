@@ -1374,8 +1374,8 @@
       "id": 101,
       "type": "photo",
       "src": "26506.jpg",
-      "tag": "Lounge Interior",
-      "caption": "Downtown Lounge Interior & Seating"
+      "tag": "Cafe Interior",
+      "caption": "Downtown Cafe Interior & Seating"
     },
     {
       "id": 102,
@@ -1383,6 +1383,13 @@
       "src": "26513.jpg",
       "tag": "Birthday Setup",
       "caption": "Balloon Arch Birthday Setup"
+    },
+    {
+      "id": 103,
+      "type": "photo",
+      "src": "26509.jpg",
+      "tag": "Party Decor",
+      "caption": "Better Together Celebration Decor"
     },
     {
       "id": 104,
@@ -1402,7 +1409,7 @@
       "id": 106,
       "type": "photo",
       "src": "25879.jpg",
-      "tag": "Lounge Bar",
+      "tag": "Mocktail Bar",
       "caption": "Downtown Bar Counter & Seating"
     },
     {
@@ -1432,6 +1439,13 @@
       "src": "26494.mp4",
       "tag": "▶ Party Video 1",
       "caption": "Downtown Party Clip"
+    },
+    {
+      "id": 111,
+      "type": "video",
+      "src": "26497.mp4",
+      "tag": "▶ Rooftop & Cafe Tour",
+      "caption": "Downtown Cafe & Rooftop Tour"
     }
   ]
 }
